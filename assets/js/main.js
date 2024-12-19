@@ -89,11 +89,16 @@ document.addEventListener('DOMContentLoaded', function() {
       const expItems = expScroll.innerHTML;
       expScroll.innerHTML = expItems + expItems;
       
-      // Add click handler for experience section
+      // Add click handler for experience section and its children
       expScroll.addEventListener('click', function(e) {
-        e.preventDefault(); // Prevent default behavior
-        this.style.animationPlayState = this.style.animationPlayState === 'paused' ? 'running' : 'paused';
-      });
+        e.preventDefault();
+        e.stopPropagation();
+        const currentScroll = this.closest('.experience__scroll');
+        if (currentScroll) {
+          currentScroll.style.animationPlayState = 
+            currentScroll.style.animationPlayState === 'paused' ? 'running' : 'paused';
+        }
+      }, true);
     }
 
     // Clone work items
@@ -101,16 +106,21 @@ document.addEventListener('DOMContentLoaded', function() {
       const workItems = workScroll.innerHTML;
       workScroll.innerHTML = workItems + workItems;
       
-      // Add click handler for work section
+      // Add click handler for work section and its children
       workScroll.addEventListener('click', function(e) {
-        e.preventDefault(); // Prevent default behavior
-        this.style.animationPlayState = this.style.animationPlayState === 'paused' ? 'running' : 'paused';
-      });
+        e.preventDefault();
+        e.stopPropagation();
+        const currentScroll = this.closest('.work__scroll-content');
+        if (currentScroll) {
+          currentScroll.style.animationPlayState = 
+            currentScroll.style.animationPlayState === 'paused' ? 'running' : 'paused';
+        }
+      }, true);
     }
 
     // Adjust animation speed for experience section
     if (expScroll) {
-      expScroll.style.animationDuration = '15s'; // Increase speed by reducing duration (adjust this value as needed)
+      expScroll.style.animationDuration = '15s';
     }
   }
 });
