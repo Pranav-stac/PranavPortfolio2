@@ -85,61 +85,48 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Function to handle manual scroll
     function handleManualScroll(element) {
-      let lastScrollPos = element.scrollLeft;
+      let isScrolling = false;
       let scrollTimeout;
 
+      element.addEventListener('touchstart', function() {
+        isScrolling = true;
+        this.style.animationPlayState = 'paused';
+      }, { passive: true });
+
       element.addEventListener('scroll', function() {
-        if (this.scrollLeft !== lastScrollPos) {
-          // User is manually scrolling
+        if (!isScrolling) {
+          isScrolling = true;
           this.style.animationPlayState = 'paused';
-          clearTimeout(scrollTimeout);
-          
-          // Resume animation after 2 seconds of no manual scrolling
-          scrollTimeout = setTimeout(() => {
-            this.style.animationPlayState = 'running';
-          }, 2000);
         }
-        lastScrollPos = this.scrollLeft;
+        
+        clearTimeout(scrollTimeout);
+        
+        scrollTimeout = setTimeout(() => {
+          isScrolling = false;
+          this.style.animationPlayState = 'running';
+        }, 2000);
+      }, { passive: true });
+
+      element.addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.style.animationPlayState = 
+            this.style.animationPlayState === 'paused' ? 'running' : 'paused';
+        }
       });
     }
 
-    // Clone and setup experience section
+    // Setup experience section
     if (expScroll) {
       const expItems = expScroll.innerHTML;
       expScroll.innerHTML = expItems + expItems;
       handleManualScroll(expScroll);
-      
-      expScroll.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const currentScroll = this.closest('.experience__scroll');
-        if (currentScroll) {
-          currentScroll.style.animationPlayState = 
-            currentScroll.style.animationPlayState === 'paused' ? 'running' : 'paused';
-        }
-      }, true);
     }
 
-    // Clone and setup work section
+    // Setup work section
     if (workScroll) {
       const workItems = workScroll.innerHTML;
       workScroll.innerHTML = workItems + workItems;
       handleManualScroll(workScroll);
-      
-      workScroll.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const currentScroll = this.closest('.work__scroll-content');
-        if (currentScroll) {
-          currentScroll.style.animationPlayState = 
-            currentScroll.style.animationPlayState === 'paused' ? 'running' : 'paused';
-        }
-      }, true);
-    }
-
-    // Adjust animation speed for experience section
-    if (expScroll) {
-      expScroll.style.animationDuration = '15s';
     }
   }
 });

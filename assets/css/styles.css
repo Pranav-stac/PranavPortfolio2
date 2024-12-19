@@ -1209,11 +1209,26 @@ strong {
     animation: scroll-left 30s linear infinite;
     display: flex;
     width: max-content;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+
+  .experience__scroll::-webkit-scrollbar,
+  .work__scroll-content::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
   }
 
   .experience__container,
   .work__container {
-    overflow: hidden;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .experience__item,
+  .work__item {
+    flex: 0 0 auto;
   }
 
   @keyframes scroll-left {
@@ -1224,10 +1239,4 @@ strong {
       transform: translateX(-50%);
     }
   }
-
-  /* Remove the hover pause */
-  /* .experience__scroll:hover,
-  .work__scroll-content:hover {
-    animation-play-state: paused;
-  } */
 }
