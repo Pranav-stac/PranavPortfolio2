@@ -1202,3 +1202,32 @@ strong {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
+
+@media screen and (max-width: 768px) {
+  .experience__scroll,
+  .work__scroll-content {
+    animation: scroll-left 30s linear infinite;
+    display: flex;
+    width: max-content;
+  }
+
+  .experience__container,
+  .work__container {
+    overflow: hidden;
+  }
+
+  @keyframes scroll-left {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Remove the hover pause */
+  /* .experience__scroll:hover,
+  .work__scroll-content:hover {
+    animation-play-state: paused;
+  } */
+}

@@ -77,3 +77,70 @@ document.addEventListener('DOMContentLoaded', function() {
     // Observe each lazy image
     lazyImages.forEach(img => imageObserver.observe(img));
 });
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.innerWidth <= 768) { // Only for mobile
+    // Get elements once
+    const expScroll = document.querySelector('.experience__scroll');
+    const workScroll = document.querySelector('.work__scroll-content');
+
+    // Clone experience items
+    if (expScroll) {
+      const expItems = expScroll.innerHTML;
+      expScroll.innerHTML = expItems + expItems;
+      
+      // Add click handler for experience section
+      expScroll.addEventListener('click', function(e) {
+        e.preventDefault(); // Prevent default behavior
+        this.style.animationPlayState = this.style.animationPlayState === 'paused' ? 'running' : 'paused';
+      });
+    }
+
+    // Clone work items
+    if (workScroll) {
+      const workItems = workScroll.innerHTML;
+      workScroll.innerHTML = workItems + workItems;
+      
+      // Add click handler for work section
+      workScroll.addEventListener('click', function(e) {
+        e.preventDefault(); // Prevent default behavior
+        this.style.animationPlayState = this.style.animationPlayState === 'paused' ? 'running' : 'paused';
+      });
+    }
+
+    // Adjust animation speed for experience section
+    if (expScroll) {
+      expScroll.style.animationDuration = '15s'; // Increase speed by reducing duration (adjust this value as needed)
+    }
+  }
+});
+
+// Update on resize
+window.addEventListener('resize', function() {
+  const expScroll = document.querySelector('.experience__scroll');
+  const workScroll = document.querySelector('.work__scroll-content');
+  
+  if (window.innerWidth <= 768) {
+    // Check if items are already cloned
+    if (expScroll && !expScroll.classList.contains('cloned')) {
+      const expItems = expScroll.innerHTML;
+      expScroll.innerHTML = expItems + expItems;
+      expScroll.classList.add('cloned');
+    }
+    if (workScroll && !workScroll.classList.contains('cloned')) {
+      const workItems = workScroll.innerHTML;
+      workScroll.innerHTML = workItems + workItems;
+      workScroll.classList.add('cloned');
+    }
+  } else {
+    // Remove cloned items on desktop
+    if (expScroll && expScroll.classList.contains('cloned')) {
+      expScroll.innerHTML = expScroll.innerHTML.slice(0, expScroll.innerHTML.length / 2);
+      expScroll.classList.remove('cloned');
+    }
+    if (workScroll && workScroll.classList.contains('cloned')) {
+      workScroll.innerHTML = workScroll.innerHTML.slice(0, workScroll.innerHTML.length / 2);
+      workScroll.classList.remove('cloned');
+    }
+  }
+});
