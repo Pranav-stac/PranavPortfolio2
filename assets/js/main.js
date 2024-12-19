@@ -80,16 +80,35 @@ document.addEventListener('DOMContentLoaded', function() {
 
 document.addEventListener('DOMContentLoaded', function() {
   if (window.innerWidth <= 768) { // Only for mobile
-    // Get elements once
     const expScroll = document.querySelector('.experience__scroll');
     const workScroll = document.querySelector('.work__scroll-content');
 
-    // Clone experience items
+    // Function to handle manual scroll
+    function handleManualScroll(element) {
+      let lastScrollPos = element.scrollLeft;
+      let scrollTimeout;
+
+      element.addEventListener('scroll', function() {
+        if (this.scrollLeft !== lastScrollPos) {
+          // User is manually scrolling
+          this.style.animationPlayState = 'paused';
+          clearTimeout(scrollTimeout);
+          
+          // Resume animation after 2 seconds of no manual scrolling
+          scrollTimeout = setTimeout(() => {
+            this.style.animationPlayState = 'running';
+          }, 2000);
+        }
+        lastScrollPos = this.scrollLeft;
+      });
+    }
+
+    // Clone and setup experience section
     if (expScroll) {
       const expItems = expScroll.innerHTML;
       expScroll.innerHTML = expItems + expItems;
+      handleManualScroll(expScroll);
       
-      // Add click handler for experience section and its children
       expScroll.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -101,12 +120,12 @@ document.addEventListener('DOMContentLoaded', function() {
       }, true);
     }
 
-    // Clone work items
+    // Clone and setup work section
     if (workScroll) {
       const workItems = workScroll.innerHTML;
       workScroll.innerHTML = workItems + workItems;
+      handleManualScroll(workScroll);
       
-      // Add click handler for work section and its children
       workScroll.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
