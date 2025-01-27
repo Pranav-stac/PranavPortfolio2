@@ -11,12 +11,16 @@ const showMenu = (toggleId, navId) =>{
 }
 showMenu('nav-toggle','nav-menu')
 
+// Prevent scroll restoration
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+
 /*==================== REMOVE MENU MOBILE ====================*/
 const navLink = document.querySelectorAll('.nav__link')
 
 function linkAction(){
     const navMenu = document.getElementById('nav-menu')
-    // When we click on each nav__link, we remove the show-menu class
     navMenu.classList.remove('show')
 }
 navLink.forEach(n => n.addEventListener('click', linkAction))
@@ -26,8 +30,7 @@ const sections = document.querySelectorAll('section[id]')
 
 const scrollActive = () =>{
     const scrollDown = window.scrollY
-
-  sections.forEach(current =>{
+    sections.forEach(current =>{
         const sectionHeight = current.offsetHeight,
               sectionTop = current.offsetTop - 58,
               sectionId = current.getAttribute('id'),
@@ -42,88 +45,119 @@ const scrollActive = () =>{
 }
 window.addEventListener('scroll', scrollActive)
 
-/*===== SCROLL REVEAL ANIMATION =====*/
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '30px',
-    duration: 1000,
-    delay: 100,
-    reset: false,
-    useDelay: 'onload',
-    mobile: true,
-    viewFactor: 0.2,
-    viewOffset: {
-        top: 0,
-        right: 0,
-        bottom: 0,
-        left: 0
-    }
-});
-
-// Group elements for better performance
-sr.reveal('.home__data, .about__img, .skills__subtitle, .skills__text', {
-    interval: 100,
-    beforeReveal: (el) => {
-        el.style.opacity = "0";
-    },
-    afterReveal: (el) => {
-        el.style.opacity = "1";
-        el.style.transition = "opacity 0.5s ease";
-    }
-}); 
-
-sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img', {
-    delay: 200,
-    interval: 100,
-    beforeReveal: (el) => {
-        el.style.opacity = "0";
-    },
-    afterReveal: (el) => {
-        el.style.opacity = "1";
-        el.style.transition = "opacity 0.5s ease";
-    }
-}); 
-
-sr.reveal('.home__social-icon', {
-    interval: 100,
-    beforeReveal: (el) => {
-        el.style.opacity = "0";
-    },
-    afterReveal: (el) => {
-        el.style.opacity = "1";
-        el.style.transition = "opacity 0.5s ease";
-    }
-}); 
-
-sr.reveal('.skills__data, .work__img', {
-    interval: 50,
-    beforeReveal: (el) => {
-        el.style.opacity = "0";
-    },
-    afterReveal: (el) => {
-        el.style.opacity = "1";
-        el.style.transition = "opacity 0.5s ease";
-    }
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    const workScroll = document.querySelector('.work__scroll');
-    const lazyImages = document.querySelectorAll('.work__img img[loading="lazy"]');
-
-    // Create intersection observer
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.getAttribute('src');
-                observer.unobserve(img);
-            }
+// Add subtle animations
+function addSubtleAnimations() {
+    // Hover effect for experience and work items
+    document.querySelectorAll('.experience__item, .work__item').forEach(item => {
+        item.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease';
+        item.addEventListener('mouseenter', () => {
+            item.style.transform = 'translateY(-3px)';
+            item.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
         });
-    }, {
-        root: workScroll,
-        rootMargin: '50px',
+        item.addEventListener('mouseleave', () => {
+            item.style.transform = 'translateY(0)';
+            item.style.boxShadow = 'none';
+        });
     });
 
-    // Observe each lazy image
-    lazyImages.forEach(img => imageObserver.observe(img));
+    // Subtle animation for skill bars
+    document.querySelectorAll('.skills__data').forEach(skill => {
+        skill.style.transition = 'opacity 0.3s ease';
+        skill.style.opacity = '0';
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(skill);
+    });
+
+    // Subtle fade for social icons
+    document.querySelectorAll('.home__social-icon').forEach((icon, index) => {
+        icon.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+        icon.addEventListener('mouseenter', () => {
+            icon.style.transform = 'scale(1.1)';
+        });
+        icon.addEventListener('mouseleave', () => {
+            icon.style.transform = 'scale(1)';
+        });
+    });
+}
+
+// Show all content immediately when DOM loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Make all sections visible immediately
+    document.querySelectorAll('section').forEach(section => {
+        section.style.opacity = '1';
+        section.style.visibility = 'visible';
+    });
+
+    // Make all items visible
+    document.querySelectorAll('.experience__item, .work__item, .achievements__item, .skills__data, .home__data, .about__img, .home__img, .home__social-icon').forEach(item => {
+        item.style.opacity = '1';
+        item.style.transform = 'none';
+        item.style.visibility = 'visible';
+    });
+
+    // Add subtle animations after content is visible
+    addSubtleAnimations();
+
+    // Handle navigation for experience and project items
+    document.querySelectorAll('.experience__item, .work__item').forEach(item => {
+        item.style.cursor = 'pointer';
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            const href = this.getAttribute('onclick')?.toString().match(/window\.location\.href='([^']+)'/)?.[1];
+            if (href) {
+                // Store current scroll position
+                const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
+                sessionStorage.setItem('lastScrollPos', scrollPos.toString());
+                
+                // Navigate to the page
+                window.location.href = href;
+            }
+        });
+    });
+
+    // Check if we need to restore scroll position
+    if (document.referrer.includes(window.location.origin)) {
+        const lastScrollPos = sessionStorage.getItem('lastScrollPos');
+        if (lastScrollPos) {
+            // Use multiple attempts to restore scroll position
+            const scrollAttempts = [0, 100, 500];
+            scrollAttempts.forEach(delay => {
+                setTimeout(() => {
+                    window.scrollTo({
+                        top: parseInt(lastScrollPos),
+                        behavior: 'instant'
+                    });
+                }, delay);
+            });
+            // Clear the stored position
+            sessionStorage.removeItem('lastScrollPos');
+        }
+    }
+
+    // Handle lazy loading for images
+    const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.getAttribute('src');
+                    observer.unobserve(img);
+                }
+            });
+        });
+        lazyImages.forEach(img => imageObserver.observe(img));
+    } else {
+        lazyImages.forEach(img => img.src = img.getAttribute('src'));
+    }
 });
+

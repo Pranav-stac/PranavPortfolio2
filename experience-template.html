@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Dynamic SEO Meta Tags -->
+    <title id="experience-title">Work Experience | Pranav Narkhede</title>
+    <meta name="description" id="experience-description" content="">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <!-- Box Icons -->
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        .experience-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .company-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .company-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .company-info {
+            flex: 1;
+        }
+
+        .company-name {
+            font-size: 2rem;
+            color: var(--first-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .duration {
+            font-size: 1rem;
+            color: var(--text-color-light);
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-color-light);
+            margin-top: 0.5rem;
+        }
+
+        .responsibilities {
+            margin-top: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--first-color);
+            margin-bottom: 1rem;
+        }
+
+        .responsibilities-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .responsibilities-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .responsibilities-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--first-color);
+        }
+
+        .skills-container {
+            margin-top: 2rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 20px;
+            color: var(--first-color);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .certificates {
+            margin-top: 2rem;
+        }
+
+        .certificate-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .certificate-link:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        @media screen and (max-width: 768px) {
+            .company-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .company-logo {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="experience-container">
+        <div class="company-header">
+            <img src="" alt="" class="company-logo" id="companyLogo">
+            <div class="company-info">
+                <h1 class="company-name" id="companyName"></h1>
+                <h2 class="job-title" id="jobTitle"></h2>
+                <p class="duration" id="duration"></p>
+                <div class="location">
+                    <i class='bx bx-map'></i>
+                    <span id="location"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="responsibilities">
+            <h3 class="section-title">Key Responsibilities</h3>
+            <ul class="responsibilities-list" id="responsibilitiesList">
+            </ul>
+        </div>
+
+        <div class="skills-container">
+            <h3 class="section-title">Skills Used</h3>
+            <div class="skills-list" id="skillsList">
+            </div>
+        </div>
+
+        <div class="certificates" id="certificatesSection">
+            <h3 class="section-title">Certificates</h3>
+            <div id="certificatesList">
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Load experience data
+        async function loadExperienceData() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const experienceId = urlParams.get('id');
+                
+                const response = await fetch('assets/js/experience.json');
+                const data = await response.json();
+                
+                const experience = data[experienceId];
+                if (!experience) {
+                    throw new Error('Experience not found');
+                }
+                
+                updateExperiencePage(experience);
+                
+            } catch (error) {
+                console.error('Error loading experience data:', error);
+            }
+        }
+
+        // Update page content
+        function updateExperiencePage(experience) {
+            // Update meta tags
+            document.title = `${experience.role} at ${experience.company} | Pranav Narkhede`;
+            document.getElementById('experience-description').content = `Work experience as ${experience.role} at ${experience.company}`;
+            
+            // Update company info
+            document.getElementById('companyLogo').src = experience.logo;
+            document.getElementById('companyLogo').alt = experience.company;
+            document.getElementById('companyName').textContent = experience.company;
+            document.getElementById('jobTitle').textContent = experience.role;
+            document.getElementById('duration').textContent = experience.duration;
+            document.getElementById('location').textContent = experience.location;
+            
+            // Update responsibilities
+            const responsibilitiesList = document.getElementById('responsibilitiesList');
+            responsibilitiesList.innerHTML = experience.responsibilities.map(resp => 
+                `<li>${resp}</li>`
+            ).join('');
+            
+            // Update skills
+            const skillsList = document.getElementById('skillsList');
+            skillsList.innerHTML = experience.skills.map(skill => 
+                `<span class="skill-tag">${skill}</span>`
+            ).join('');
+            
+            // Update certificates if any
+            const certificatesSection = document.getElementById('certificatesSection');
+            const certificatesList = document.getElementById('certificatesList');
+            
+            if (experience.certificates && experience.certificates.length > 0) {
+                certificatesList.innerHTML = experience.certificates.map(cert => `
+                    <a href="${cert.url}" class="certificate-link" target="_blank">
+                        <i class='bx bx-certification'></i>
+                        ${cert.name}
+                    </a>
+                `).join('');
+                certificatesSection.style.display = 'block';
+            } else {
+                certificatesSection.style.display = 'none';
+            }
+        }
+
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', loadExperienceData);
+    </script>
+</body>
+</html> 

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Dynamic SEO Meta Tags -->
+    <title id="project-title">Project Name | Pranav Narkhede Portfolio</title>
+    <meta name="description" id="project-description" content="">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <!-- Box Icons -->
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        :root {
+            --primary-color: #00ffff;
+            --background-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: rgba(0, 255, 255, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 2rem;
+            --border-radius: 15px;
+            --max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            padding: var(--spacing-md);
+        }
+        
+        .project-container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+        
+        .project-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-lg);
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+        }
+        
+        .project-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        .project-subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #888;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .project-image-container {
+            position: relative;
+            width: 100%;
+            margin: var(--spacing-lg) auto;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            aspect-ratio: 16/9;
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .project-section {
+            background: var(--card-bg);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .section-title i {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .tech-item {
+            background: var(--accent-color);
+            padding: 0.7rem 1.2rem;
+            border-radius: 20px;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            color: var(--primary-color);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .tech-item:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .features-list li {
+            margin-bottom: var(--spacing-md);
+            padding-left: 1.8rem;
+            position: relative;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+        
+        .features-list li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+        
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+            justify-content: center;
+        }
+        
+        .project-link {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: linear-gradient(45deg, var(--primary-color), var(--background-color));
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-weight: 500;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            min-width: 140px;
+            justify-content: center;
+        }
+        
+        .project-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        .project-link i {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+        }
+        
+        .back-button {
+            position: fixed;
+            bottom: var(--spacing-lg);
+            right: var(--spacing-lg);
+            background: var(--primary-color);
+            color: var(--background-color);
+            padding: var(--spacing-md);
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: clamp(3rem, 8vw, 4rem);
+            height: clamp(3rem, 8vw, 4rem);
+        }
+        
+        .back-button:hover {
+            transform: scale(1.1) rotate(-10deg);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+        }
+        
+        .back-button i {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+        }
+        
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            inset: 0;
+            background: var(--background-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .loading::after {
+            content: '';
+            width: clamp(40px, 10vw, 50px);
+            height: clamp(40px, 10vw, 50px);
+            border: 5px solid #ffffff;
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: loading 0.8s ease infinite;
+        }
+        
+        @keyframes loading {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Error state */
+        .error-state {
+            text-align: center;
+            padding: var(--spacing-lg);
+            display: none;
+        }
+        
+        .error-state h2 {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        /* Responsive Grid Layout */
+        @media screen and (min-width: 768px) {
+            .project-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            body {
+                padding: var(--spacing-lg);
+            }
+            
+            .project-container {
+                padding: var(--spacing-lg);
+            }
+            
+            .project-links {
+                gap: var(--spacing-lg);
+            }
+        }
+
+        @media screen and (min-width: 1024px) {
+            .project-image-container {
+                max-width: 1000px;
+            }
+            
+            .project-section {
+                padding: calc(var(--spacing-lg) * 1.5);
+            }
+        }
+
+        @media (hover: hover) {
+            .project-section:hover {
+                transform: translateY(-5px);
+            }
+            
+            .tech-item:hover {
+                transform: translateY(-2px);
+            }
+            
+            .project-link:hover {
+                transform: translateY(-3px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .project-section,
+            .tech-item,
+            .project-link,
+            .project-image,
+            .back-button {
+                transition: none;
+            }
+        }
+
+        /* New styles for video demo section */
+        .demo-section {
+            margin-top: var(--spacing-lg);
+            text-align: center;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: var(--spacing-lg) auto;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background: var(--card-bg);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .demo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            justify-content: center;
+            margin-top: var(--spacing-lg);
+        }
+        
+        .demo-link {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: linear-gradient(45deg, var(--primary-color), var(--background-color));
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-weight: 500;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            min-width: 200px;
+            justify-content: center;
+        }
+        
+        .demo-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        .demo-link i {
+            font-size: 1.2rem;
+        }
+        
+        /* Enhanced feature list styling */
+        .features-list li {
+            background: rgba(0, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: var(--spacing-md);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .features-list li:hover {
+            transform: translateX(5px);
+            background: rgba(0, 255, 255, 0.1);
+        }
+        
+        .features-list li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        /* Enhanced tech stack styling */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .tech-item {
+            background: var(--accent-color);
+            padding: 0.7rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .tech-item i {
+            font-size: 1.1rem;
+        }
+
+        /* Add these new styles */
+        .screenshots-gallery {
+            margin-top: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .screenshot-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-item:hover {
+            transform: scale(1.02);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+        }
+
+        /* Modal styles for fullscreen view */
+        .screenshot-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding: var(--spacing-lg);
+            cursor: pointer;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            margin: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Add these new styles */
+        .team-photos {
+            margin-top: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .team-photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .team-photo-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .team-photo-item:hover {
+            transform: scale(1.02);
+            border-color: var(--primary-color);
+        }
+
+        .team-photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: var(--border-radius);
+            background: var(--card-bg);
+        }
+
+        .video-container video::-webkit-media-controls-panel {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .video-container video::-webkit-media-controls-play-button,
+        .video-container video::-webkit-media-controls-timeline,
+        .video-container video::-webkit-media-controls-current-time-display,
+        .video-container video::-webkit-media-controls-time-remaining-display,
+        .video-container video::-webkit-media-controls-mute-button,
+        .video-container video::-webkit-media-controls-volume-slider {
+            color: var(--primary-color);
+        }
+
+        .developer-info {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .developer-info p {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .developer-info strong {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .developer-info a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .developer-info a:hover {
+            color: var(--primary-color);
+        }
+
+        @media screen and (min-width: 768px) {
+            .developer-info p {
+                flex-direction: row;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .developer-info strong {
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading State -->
+    <div class="loading" id="loading"></div>
+    
+    <!-- Error State -->
+    <div class="error-state" id="errorState">
+        <h2>Project Not Found</h2>
+        <p>Sorry, we couldn't find the project you're looking for.</p>
+        <a href="index.html#work" class="project-link">
+            <i class='bx bx-home'></i> Return to Projects
+        </a>
+    </div>
+
+    <main class="project-container" id="projectContainer" style="display: none;">
+        <div class="project-header">
+            <h1 class="project-title" id="projectName">Project Name</h1>
+            <p class="project-subtitle" id="projectTagline">Project Tagline</p>
+        </div>
+        
+        <div class="project-image-container">
+            <img src="" alt="" class="project-image" id="projectImage">
+        </div>
+        
+        <div class="screenshots-gallery" id="screenshotsGallery" style="display: none;">
+            <h2 class="section-title">
+                <i class='bx bx-images'></i>
+                Project Screenshots
+            </h2>
+            <div class="screenshots-grid" id="screenshotsGrid">
+                <!-- Screenshots will be inserted here dynamically -->
+            </div>
+        </div>
+        
+        <div class="team-photos" id="teamPhotos" style="display: none;">
+            <h2 class="section-title">
+                <i class='bx bx-group'></i>
+                Team Photos
+            </h2>
+            <div class="team-photos-grid" id="teamPhotosGrid">
+                <!-- Team photos will be inserted here dynamically -->
+            </div>
+        </div>
+        
+        <div class="project-content">
+            <div class="project-section">
+                <h2 class="section-title">
+                    <i class='bx bx-info-circle'></i>
+                    Overview
+                </h2>
+                <p id="projectOverview">Project overview text goes here.</p>
+            </div>
+            
+            <div class="project-section">
+                <h2 class="section-title">
+                    <i class='bx bx-code-alt'></i>
+                    Tech Stack
+                </h2>
+                <div class="tech-stack" id="techStack">
+                    <!-- Tech stack items will be inserted here -->
+                </div>
+            </div>
+            
+            <div class="project-section">
+                <h2 class="section-title">
+                    <i class='bx bx-list-check'></i>
+                    Key Features
+                </h2>
+                <ul class="features-list" id="featuresList">
+                    <!-- Features will be inserted here -->
+                </ul>
+            </div>
+            
+            <div class="project-section">
+                <h2 class="section-title">
+                    <i class='bx bx-cog'></i>
+                    Implementation Details
+                </h2>
+                <p id="implementationDetails">Implementation details go here.</p>
+            </div>
+
+            
+        </div>
+        
+        <!-- New Demo Section -->
+        <div class="demo-section" id="demoSection" style="display: none;">
+            <h2 class="section-title">
+                <i class='bx bx-play-circle'></i>
+                Project Demo
+            </h2>
+            <div class="video-container" id="videoContainer" style="display: none;">
+                <!-- YouTube iframe -->
+                <iframe 
+                    id="youtubeVideo"
+                    style="display: none;"
+                    title="Project Demo Video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+                <!-- Direct video player -->
+                <video 
+                    id="directVideo" 
+                    style="display: none;"
+                    controls 
+                    preload="metadata"
+                    title="Project Demo Video">
+                    <source id="videoSource" src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <!-- Add AI Testing Video Container -->
+            <div class="video-container" id="aiTestingContainer" style="display: none;">
+                <!-- Vimeo iframe -->
+                <iframe 
+                    id="vimeoVideo"
+                    style="display: none;"
+                    title="AI Model Testing Video"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="demo-links" id="demoLinks">
+                <!-- Demo links will be inserted here dynamically -->
+            </div>
+        </div>
+        
+        <div class="project-links" id="projectLinks">
+            <!-- Project links will be inserted here -->
+        </div>
+    </main>
+    
+    <a href="index.html#work" class="back-button" title="Back to Projects">
+        <i class='bx bx-arrow-back'></i>
+    </a>
+
+    <div class="screenshot-modal" id="screenshotModal" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Function to show loading state
+        function showLoading() {
+            document.getElementById('loading').style.display = 'flex';
+            document.getElementById('projectContainer').style.display = 'none';
+            document.getElementById('errorState').style.display = 'none';
+        }
+        
+        // Function to hide loading state
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('projectContainer').style.display = 'block';
+        }
+        
+        // Function to show error state
+        function showError() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('projectContainer').style.display = 'none';
+            document.getElementById('errorState').style.display = 'block';
+        }
+
+        // Function to load project data
+        async function loadProjectData() {
+            showLoading();
+            
+            try {
+                // Get project ID from URL parameter
+                const urlParams = new URLSearchParams(window.location.search);
+                const projectId = urlParams.get('id');
+                
+                if (!projectId) {
+                    throw new Error('No project ID specified');
+                }
+                
+                // Fetch project data
+                const response = await fetch('assets/js/projects.json');
+                const data = await response.json();
+                
+                const project = data[projectId];
+                if (!project) {
+                    throw new Error('Project not found');
+                }
+                
+                updateProjectPage(project);
+                hideLoading();
+                
+            } catch (error) {
+                console.error('Error loading project data:', error);
+                showError();
+            }
+        }
+
+        // Function to update page content
+        function updateProjectPage(project) {
+            // Update meta tags
+            document.title = `${project.name} | Pranav Narkhede Portfolio`;
+            document.getElementById('project-description').content = project.description;
+            
+            // Update page content
+            document.getElementById('projectName').textContent = project.name;
+            document.getElementById('projectTagline').textContent = project.tagline;
+            document.getElementById('projectImage').src = project.image;
+            document.getElementById('projectImage').alt = project.name;
+            document.getElementById('projectOverview').textContent = project.overview;
+            document.getElementById('implementationDetails').textContent = project.implementation;
+            
+            // Update tech stack with animation
+            const techStack = document.getElementById('techStack');
+            techStack.innerHTML = project.techStack.map((tech, index) => 
+                `<span class="tech-item" style="animation: fadeIn 0.3s ease forwards ${index * 0.1}s">${tech}</span>`
+            ).join('');
+            
+            // Update features list with animation
+            const featuresList = document.getElementById('featuresList');
+            featuresList.innerHTML = project.features.map((feature, index) => 
+                `<li style="animation: fadeIn 0.3s ease forwards ${index * 0.1}s">${feature}</li>`
+            ).join('');
+            
+            // Update project links
+            const projectLinks = document.getElementById('projectLinks');
+            projectLinks.innerHTML = '';
+            
+            // Add Play Store button if available
+            if (project.playStoreUrl || project.demoUrl) {
+                const storeUrl = project.playStoreUrl || project.demoUrl;
+                if (storeUrl.includes('play.google.com')) {
+                    const playStoreButton = document.createElement('a');
+                    playStoreButton.href = storeUrl;
+                    playStoreButton.target = '_blank';
+                    playStoreButton.className = 'button button--flex';
+                    playStoreButton.innerHTML = `
+                        <i class="uil uil-google-play button__icon"></i>
+                        Download on Play Store
+                    `;
+                    projectLinks.appendChild(playStoreButton);
+                } else {
+                    const demoButton = document.createElement('a');
+                    demoButton.href = project.demoUrl;
+                    demoButton.target = '_blank';
+                    demoButton.className = 'button button--flex';
+                    demoButton.innerHTML = `
+                        <i class="uil uil-external-link-alt button__icon"></i>
+                        Live Demo
+                    `;
+                    projectLinks.appendChild(demoButton);
+                }
+            }
+            
+            // Add GitHub button if available
+            if (project.githubUrl) {
+                const githubButton = document.createElement('a');
+                githubButton.href = project.githubUrl;
+                githubButton.target = '_blank';
+                githubButton.className = 'button button--flex';
+                githubButton.innerHTML = `
+                    <i class="uil uil-github button__icon"></i>
+                    GitHub
+                `;
+                projectLinks.appendChild(githubButton);
+            }
+            
+            // Add Share button
+            const shareButton = document.createElement('button');
+            shareButton.className = 'button button--flex';
+            shareButton.onclick = () => shareProject(project.name);
+            shareButton.innerHTML = `
+                <i class="uil uil-share-alt button__icon"></i>
+                Share
+            `;
+            projectLinks.appendChild(shareButton);
+            
+            // Update demo section
+            const demoSection = document.getElementById('demoSection');
+            const videoContainer = document.getElementById('videoContainer');
+            const aiTestingContainer = document.getElementById('aiTestingContainer');
+            const youtubeVideo = document.getElementById('youtubeVideo');
+            const directVideo = document.getElementById('directVideo');
+            const vimeoVideo = document.getElementById('vimeoVideo');
+            const demoLinks = document.getElementById('demoLinks');
+            
+            // Clear previous demo links
+            demoLinks.innerHTML = '';
+            
+            // Check if project has any demo content
+            const hasVideo = project.videoUrl;
+            const hasAiTestingVideo = project.aiTestingVideoUrl;
+            const isYoutubeVideo = hasVideo && project.videoUrl.includes('youtube.com');
+            const hasDemo = project.demoUrl;
+            const hasGithub = project.githubUrl;
+            
+            if (hasVideo || hasAiTestingVideo || hasDemo || hasGithub) {
+                demoSection.style.display = 'block';
+                
+                // Handle main demo video if available
+                if (hasVideo) {
+                    videoContainer.style.display = 'block';
+                    
+                    if (isYoutubeVideo) {
+                        // Handle YouTube video
+                        youtubeVideo.style.display = 'block';
+                        directVideo.style.display = 'none';
+                        const videoId = project.videoUrl.split('v=')[1];
+                        youtubeVideo.src = `https://www.youtube.com/embed/${videoId}`;
+                    } else {
+                        // Handle direct video file
+                        youtubeVideo.style.display = 'none';
+                        directVideo.style.display = 'block';
+                        const videoSource = document.getElementById('videoSource');
+                        videoSource.src = project.videoUrl;
+                        directVideo.load(); // Reload video with new source
+                    }
+                } else {
+                    videoContainer.style.display = 'none';
+                }
+
+                // Handle AI Testing video if available
+                if (hasAiTestingVideo) {
+                    aiTestingContainer.style.display = 'block';
+                    vimeoVideo.style.display = 'block';
+                    vimeoVideo.src = project.aiTestingVideoUrl;
+                } else {
+                    aiTestingContainer.style.display = 'none';
+                }
+                
+                // Add demo link if available
+                if (hasDemo) {
+                    demoLinks.innerHTML += `
+                        <a href="${project.demoUrl}" class="demo-link" target="_blank">
+                            <i class='bx bx-globe'></i> Live Demo
+                        </a>`;
+                }
+                
+                // Add video links if available
+                if (hasVideo) {
+                    demoLinks.innerHTML += `
+                        <a href="${project.videoUrl}" class="demo-link" target="_blank">
+                            <i class='bx bx-${isYoutubeVideo ? 'youtube' : 'video'}'></i> 
+                            ${isYoutubeVideo ? 'Watch on YouTube' : 'Download Demo Video'}
+                        </a>`;
+                }
+
+                if (hasAiTestingVideo) {
+                    demoLinks.innerHTML += `
+                        <a href="${project.aiTestingVideoUrl}" class="demo-link" target="_blank">
+                            <i class='bx bx-test-tube'></i> 
+                            Watch AI Testing Video
+                        </a>`;
+                }
+                
+                // Add GitHub link if available
+                if (hasGithub) {
+                    demoLinks.innerHTML += `
+                        <a href="${project.githubUrl}" class="demo-link" target="_blank">
+                            <i class='bx bxl-github'></i> View on GitHub
+                        </a>`;
+                }
+            } else {
+                demoSection.style.display = 'none';
+            }
+
+            // Handle screenshots if available
+            const screenshotsGallery = document.getElementById('screenshotsGallery');
+            const screenshotsGrid = document.getElementById('screenshotsGrid');
+            
+            if (project.screenshots && project.screenshots.length > 0) {
+                screenshotsGallery.style.display = 'block';
+                screenshotsGrid.innerHTML = project.screenshots.map((screenshot, index) => `
+                    <div class="screenshot-item" onclick="openModal('${screenshot}')">
+                        <img src="${screenshot}" alt="${project.name} Screenshot ${index + 1}">
+                    </div>
+                `).join('');
+            } else {
+                screenshotsGallery.style.display = 'none';
+            }
+
+            // Handle team photos if available
+            const teamPhotos = document.getElementById('teamPhotos');
+            const teamPhotosGrid = document.getElementById('teamPhotosGrid');
+            
+            if (project.teamPhotos && project.teamPhotos.length > 0) {
+                teamPhotos.style.display = 'block';
+                teamPhotosGrid.innerHTML = project.teamPhotos.map((photo, index) => `
+                    <div class="team-photo-item" onclick="openModal('${photo}')">
+                        <img src="${photo}" alt="${project.name} Team Photo ${index + 1}" loading="lazy">
+                    </div>
+                `).join('');
+            } else {
+                teamPhotos.style.display = 'none';
+            }
+
+            // Remove developer info section display
+            const developerSection = document.getElementById('developerSection');
+            if (developerSection) {
+                developerSection.style.display = 'none';
+            }
+        }
+
+        // Function to share project
+        async function shareProject(projectName) {
+            const title = document.title;
+            const url = window.location.href;
+            
+            try {
+                if (navigator.share) {
+                    await navigator.share({
+                        title: title,
+                        url: url
+                    });
+                } else {
+                    // Fallback to copying to clipboard
+                    await navigator.clipboard.writeText(url);
+                    alert('Link copied to clipboard!');
+                }
+            } catch (error) {
+                console.error('Error sharing:', error);
+            }
+        }
+
+        // Function to open modal
+        function openModal(imageSrc) {
+            const modal = document.getElementById('screenshotModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'flex';
+            modalImg.src = imageSrc;
+        }
+
+        // Function to close modal
+        function closeModal() {
+            document.getElementById('screenshotModal').style.display = 'none';
+        }
+
+        // Close modal when pressing escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Load project data when page loads
+        document.addEventListener('DOMContentLoaded', loadProjectData);
+    </script>
+</body>
+</html> 

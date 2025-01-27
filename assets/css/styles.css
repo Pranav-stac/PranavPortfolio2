@@ -852,6 +852,9 @@ strong {
     border-radius: 15px;
     padding: 1.5rem;
     transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .experience__item:hover {
@@ -868,6 +871,15 @@ strong {
 .experience__description {
     color: var(--text-color);
     line-height: 1.6;
+}
+
+.experience__company-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 /* Optional: Add different widths for different screen sizes */
