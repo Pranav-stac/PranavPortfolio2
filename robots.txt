@@ -1,14 +1,37 @@
 User-agent: *
 Allow: /
-Disallow: /assets/css/
-Disallow: /assets/js/
-Disallow: /*.pdf$
+Sitemap: https://praanav.in/sitemap.xml
+
+# Allow all bots full access
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Googlebot-Image
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Yandex
+Allow: /
+Crawl-delay: 1
+
+# Prevent crawling of certain file types
+Disallow: /*.json$
+Disallow: /*.xml$
+Disallow: /*.txt$
+
+# Allow crawling of important content
+Allow: /index.html
+Allow: /assets/
+Allow: /Pranav-Resume.pdf
+Allow: /PranavNarkhede-Resume.pdf
 
 # Allow search engines to crawl images
 Allow: /assets/img/
-
-# Sitemap
-Sitemap: https://praanav.in/sitemap.xml
 
 # Crawl-delay for better server performance
 Crawl-delay: 10 
