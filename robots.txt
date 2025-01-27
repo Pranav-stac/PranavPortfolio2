@@ -8,7 +8,7 @@ Disallow: /*.pdf$
 Allow: /assets/img/
 
 # Sitemap
-Sitemap: https://pranav-stac.xyz/sitemap.xml
+Sitemap: https://praanav.in/sitemap.xml
 
 # Crawl-delay for better server performance
 Crawl-delay: 10 

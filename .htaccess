@@ -19,4 +19,4 @@ ErrorDocument 404 /404.html
 # Redirect www to non-www
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.pranav-stac\.xyz [NC]
-RewriteRule ^(.*)$ https://pranav-stac.xyz/$1 [L,R=301] 
+RewriteRule ^(.*)$ https://praanav.in/$1 [L,R=301] 
