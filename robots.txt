@@ -7,38 +7,20 @@ Sitemap: https://praanav.in/sitemap.xml
 # Google Specific Rules
 User-agent: Googlebot
 Allow: /
-Crawl-delay: 1
 
 User-agent: Googlebot-Mobile
 Allow: /
-Crawl-delay: 1
 
 User-agent: Googlebot-Image
 Allow: /
-Crawl-delay: 1
 
 User-agent: Googlebot-News
 Allow: /
-Crawl-delay: 1
 
 User-agent: Googlebot-Video
 Allow: /
-Crawl-delay: 1
 
-User-agent: AdsBot-Google
-Allow: /
-Crawl-delay: 1
-
-# Other Search Engines
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Yandex
-Allow: /
-Crawl-delay: 1
-
-# Allow all important content
+# Allow all content
 Allow: /index.html
 Allow: /assets/
 Allow: /assets/img/
@@ -51,12 +33,12 @@ Allow: /*.jpeg$
 Allow: /*.png$
 Allow: /*.gif$
 Allow: /*.ico$
+Allow: /sitemap.xml
+Allow: /robots.txt
 
 # Important files
 Allow: /Pranav-Resume.pdf
 Allow: /PranavNarkhede-Resume.pdf
-Allow: /sitemap.xml
-Allow: /robots.txt
 
 # Remove crawl delay for faster indexing
 # Crawl-delay: 10 
