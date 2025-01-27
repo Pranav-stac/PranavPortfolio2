@@ -1,9 +1,15 @@
 User-agent: *
 Allow: /
+
+# Primary Sitemap
 Sitemap: https://praanav.in/sitemap.xml
 
-# Allow all bots full access
+# Google Specific Rules
 User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Googlebot-Mobile
 Allow: /
 Crawl-delay: 1
 
@@ -11,6 +17,19 @@ User-agent: Googlebot-Image
 Allow: /
 Crawl-delay: 1
 
+User-agent: Googlebot-News
+Allow: /
+Crawl-delay: 1
+
+User-agent: Googlebot-Video
+Allow: /
+Crawl-delay: 1
+
+User-agent: AdsBot-Google
+Allow: /
+Crawl-delay: 1
+
+# Other Search Engines
 User-agent: Bingbot
 Allow: /
 Crawl-delay: 1
@@ -19,19 +38,25 @@ User-agent: Yandex
 Allow: /
 Crawl-delay: 1
 
-# Prevent crawling of certain file types
-Disallow: /*.json$
-Disallow: /*.xml$
-Disallow: /*.txt$
-
-# Allow crawling of important content
+# Allow all important content
 Allow: /index.html
 Allow: /assets/
+Allow: /assets/img/
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /*.html$
+Allow: /*.pdf$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.gif$
+Allow: /*.ico$
+
+# Important files
 Allow: /Pranav-Resume.pdf
 Allow: /PranavNarkhede-Resume.pdf
+Allow: /sitemap.xml
+Allow: /robots.txt
 
-# Allow search engines to crawl images
-Allow: /assets/img/
-
-# Crawl-delay for better server performance
-Crawl-delay: 10 
+# Remove crawl delay for faster indexing
+# Crawl-delay: 10 
