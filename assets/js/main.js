@@ -89,6 +89,81 @@ function addSubtleAnimations() {
     });
 }
 
+// Add mobile layout adjustments
+function adjustMobileLayout() {
+    // Experience items mobile layout
+    document.querySelectorAll('.experience__item').forEach(item => {
+        const originalContent = item.innerHTML;
+        const logo = item.querySelector('.experience__company-logo');
+        const title = item.querySelector('.experience__title');
+        const subtitle = item.querySelector('.experience__subtitle');
+        const list = item.querySelector('.experience__list');
+
+        if (logo && title && subtitle && list) {
+            // Create header section
+            const headerSection = document.createElement('div');
+            headerSection.style.cssText = `
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding-bottom: 0.75rem;
+                margin-bottom: 0.75rem;
+                border-bottom: 1px solid rgba(0,0,0,0.1);
+                width: 100%;
+            `;
+
+            // Style logo
+            logo.style.cssText = `
+                width: 50px;
+                height: 50px;
+                object-fit: cover;
+                border-radius: 8px;
+                flex-shrink: 0;
+            `;
+
+            // Create title container
+            const titleContainer = document.createElement('div');
+            titleContainer.style.cssText = `
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+            `;
+
+            // Style title and subtitle
+            title.style.margin = '0';
+            title.style.fontSize = '1rem';
+            subtitle.style.margin = '0';
+            subtitle.style.fontSize = '0.9rem';
+            subtitle.style.opacity = '0.8';
+
+            // Assemble header section
+            titleContainer.appendChild(title);
+            titleContainer.appendChild(subtitle);
+            headerSection.appendChild(logo);
+            headerSection.appendChild(titleContainer);
+
+            // Create content section
+            const contentSection = document.createElement('div');
+            contentSection.style.cssText = `
+                width: 100%;
+                padding-left: 0.25rem;
+            `;
+            contentSection.appendChild(list);
+
+            // Clear and rebuild item
+            item.innerHTML = '';
+            item.appendChild(headerSection);
+            item.appendChild(contentSection);
+
+            // Preserve click handler
+            const onclick = item.getAttribute('onclick');
+            if (onclick) {
+                item.setAttribute('onclick', onclick);
+            }
+        }
+    });
+}
+
 // Show all content immediately when DOM loads
 document.addEventListener('DOMContentLoaded', function() {
     // Make all sections visible immediately
@@ -106,6 +181,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Add subtle animations after content is visible
     addSubtleAnimations();
+    
+    // Adjust mobile layout
+    adjustMobileLayout();
 
     // Handle navigation for experience and project items
     document.querySelectorAll('.experience__item, .work__item').forEach(item => {
