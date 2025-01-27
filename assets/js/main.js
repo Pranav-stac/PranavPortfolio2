@@ -45,16 +45,66 @@ window.addEventListener('scroll', scrollActive)
 /*===== SCROLL REVEAL ANIMATION =====*/
 const sr = ScrollReveal({
     origin: 'top',
-    distance: '60px',
-    duration: 2000,
-    delay: 200,
-//     reset: true
+    distance: '30px',
+    duration: 1000,
+    delay: 100,
+    reset: false,
+    useDelay: 'onload',
+    mobile: true,
+    viewFactor: 0.2,
+    viewOffset: {
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0
+    }
 });
 
-sr.reveal('.home__data, .about__img, .skills__subtitle, .skills__text',{}); 
-sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img',{delay: 400}); 
-sr.reveal('.home__social-icon',{ interval: 200}); 
-sr.reveal('.skills__data, .work__img',{interval: 200}); 
+// Group elements for better performance
+sr.reveal('.home__data, .about__img, .skills__subtitle, .skills__text', {
+    interval: 100,
+    beforeReveal: (el) => {
+        el.style.opacity = "0";
+    },
+    afterReveal: (el) => {
+        el.style.opacity = "1";
+        el.style.transition = "opacity 0.5s ease";
+    }
+}); 
+
+sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img', {
+    delay: 200,
+    interval: 100,
+    beforeReveal: (el) => {
+        el.style.opacity = "0";
+    },
+    afterReveal: (el) => {
+        el.style.opacity = "1";
+        el.style.transition = "opacity 0.5s ease";
+    }
+}); 
+
+sr.reveal('.home__social-icon', {
+    interval: 100,
+    beforeReveal: (el) => {
+        el.style.opacity = "0";
+    },
+    afterReveal: (el) => {
+        el.style.opacity = "1";
+        el.style.transition = "opacity 0.5s ease";
+    }
+}); 
+
+sr.reveal('.skills__data, .work__img', {
+    interval: 50,
+    beforeReveal: (el) => {
+        el.style.opacity = "0";
+    },
+    afterReveal: (el) => {
+        el.style.opacity = "1";
+        el.style.transition = "opacity 0.5s ease";
+    }
+});
 
 document.addEventListener('DOMContentLoaded', function() {
     const workScroll = document.querySelector('.work__scroll');
