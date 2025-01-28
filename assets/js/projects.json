@@ -207,5 +207,35 @@
         "implementation": "Developed using Flutter for a seamless mobile experience, with Firebase providing backend services including authentication, real-time database, and cloud storage. Java components ensure robust audio processing and playback capabilities.",
         "demoUrl": "https://play.google.com/store/apps/details?id=com.team_vision.audio_library",
         "githubUrl": "https://github.com/Pranav-stac/Team-Vision"
+    },
+    "mimicai": {
+        "name": "Mimic AI",
+        "tagline": "Voice Cloning with Emotion Preservation",
+        "image": "assets/img/mimicai.png",
+        "description": "Advanced voice cloning system that preserves emotional characteristics using state-of-the-art deep learning models.",
+        "overview": "Mimic AI is a sophisticated voice cloning platform that uses Tacotron and WaveRNN models to create natural-sounding synthetic voices while preserving emotional characteristics. The system processes input audio to extract both linguistic and emotional features, enabling high-quality voice synthesis with emotional authenticity.",
+        "techStack": [
+            "Django",
+            "TensorFlow",
+            "PyTorch",
+            "Web Audio API",
+            "Tacotron",
+            "WaveRNN",
+            "React.js",
+            "FFmpeg",
+            "CUDA"
+        ],
+        "features": [
+            "High-fidelity voice cloning with emotion preservation",
+            "Real-time voice synthesis using Tacotron",
+            "WaveRNN-based waveform generation",
+            "Multi-speaker voice model support",
+            "Emotion transfer capabilities",
+            "Interactive web interface",
+            "API integration options",
+            "Batch processing support"
+        ],
+        "implementation": "The system utilizes a two-stage architecture with Tacotron for mel-spectrogram prediction and WaveRNN for waveform generation. Django handles the backend processing while React.js provides an interactive frontend. The Web Audio API enables real-time audio processing and playback.",
+        "demoUrl": "https://docs.google.com/document/d/1MuoECw4QJnyTvEwdF8MBFhF10xqNdWaiFM_Mj8iTb_Y/edit?usp=sharing"
     }
 } 
