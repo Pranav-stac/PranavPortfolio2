@@ -1,0 +1,392 @@
+{
+    "beliefsat": {
+        "name": "Letter of Appreciation - BeliefSat-0 Satellite",
+        "category": "Space Technology",
+        "date": "January 2024",
+        "icon": "bx-satellite",
+        "description": "Received Letter of Appreciation from KJ Somaiya Institute of Technology for contributing to BeliefSat-0 Satellite, successfully launched by ISRO India onboard PSLV C-58 mission. This two-year journey from learning to building culminated in the satellite's successful launch into space.",
+        "keyPoints": [
+            "Contributed to the development of BeliefSat-0 Satellite in collaboration with New Leap Labs",
+            "Satellite successfully launched by ISRO onboard PSLV C-58 mission on January 1, 2024",
+            "Part of a two-year journey from concept to successful space deployment",
+            "Worked with a dedicated team under expert mentorship",
+            "Gained hands-on experience in satellite technology and space engineering"
+        ],
+        "media": [
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D562DAQHQv0WVrguG5Q/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1728827361378?e=1740693600&v=beta&t=p-2drjxi-w4kem5nHEVbJN3VwF6e81KyTTFcH4Xd-3M",
+                "caption": "BeliefSat-0 Team"
+            },
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D562DAQGddmO-dFzoyw/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1728827347724?e=1740693600&v=beta&t=ycb_BbZpyZzThdTQW_nqCfxX_-LHvBxld96zVsninck",
+                "caption": "Letter of Appreciation"
+            },
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D5622AQEPqPQBjQcgcQ/feedshare-shrink_2048_1536/B56ZQgzKrFGsAs-/0/1735717074101?e=1743033600&v=beta&t=wxFHKzdhExy2hmSYqu45rn8jRUrQXzaQ1utrsN3zv14",
+                "caption": "BeliefSat-0 Launch"
+            }
+        ],
+        "links": [
+            {
+                "url": "https://www.somaiya.edu/kjsit",
+                "icon": "bx-building-house",
+                "text": "KJ Somaiya Institute of Technology"
+            },
+            {
+                "url": "https://www.isro.gov.in",
+                "icon": "bx-rocket",
+                "text": "ISRO"
+            }
+        ],
+        "partners": [
+            "New Leap Labs",
+            "ISRO India",
+            "KJ Somaiya Institute of Technology"
+        ]
+    },
+    "code-odyssey": {
+        "name": "Winner at Code Odyssey 3.0 Hackathon",
+        "category": "Hackathon",
+        "date": "March 2024",
+        "icon": "bx-trophy",
+        "description": "Secured first place and ₹20K cash prize at KJSIT's Code Odyssey 3.0 Hackathon with TrackFit - an innovative AI-powered fitness assistant that reimagines personal health and wellness management.",
+        "keyPoints": [
+            "Developed TrackFit, a comprehensive fitness ecosystem app in 30 hours",
+            "Implemented AI-Based Exercise Planner with personalized workout plans",
+            "Created GAN-Powered Diet Planner for customized meal suggestions",
+            "Integrated OpenCV Posture Correction for real-time workout analysis",
+            "Built AR Workout Models for 3D exercise demonstrations",
+            "Developed Voice-Activated Fitness Bot for workout guidance",
+            "Implemented Google Fit Integration Dashboard for health tracking",
+            "Created AI-Generated Recipes system for personalized meal plans",
+            "Won ₹20,000 cash prize against competitive teams"
+        ],
+        "media": [
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D5622AQHAnZH6hx9yvA/feedshare-shrink_1280/feedshare-shrink_1280/0/1731005883684?e=1743033600&v=beta&t=y1K6LkIQXq47UsdGMGYk0U3XLjyyVnSIknl4TYPBRsY",
+                "caption": "Team KnowWiz with the winning check"
+            },
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D5622AQEq8OZubexrmg/feedshare-shrink_1280/feedshare-shrink_1280/0/1731005882709?e=1743033600&v=beta&t=YDKYbd_hCu1jJkku0X6ucYYQooE8g7jfX2p2XWkPEWU",
+                "caption": "Victory celebration moment"
+            }
+        ],
+        "team": [
+            "Pranav Narkhede",
+            "Aniruddh Sengupta",
+            "Rahul Dhanak",
+            "Arya Gami"
+        ],
+        "judges": [
+            "Ashutosh Singh",
+            "Sameera Jathar"
+        ],
+        "techStack": [
+            "Flutter",
+            "React.js",
+            "Django",
+            "AR Core",
+            "OpenCV",
+            "GAN",
+            "Google Fit API",
+            "Voice Recognition"
+        ]
+    },
+    "nfc-hackathon": {
+        "name": "2nd Runner-up at NFC TSEC CodeTantra Hackathon",
+        "category": "Hackathon",
+        "date": "September 29, 2024",
+        "icon": "bx-code-alt",
+        "description": "Secured 2nd runner-up position among 500+ participants at the Need for Code (NFC) TSEC CodeTantra Hackathon with 'Neerja' - an AI-powered human trafficking detection and prevention system.",
+        "keyPoints": [
+            "Developed 'Neerja', an innovative AI/ML solution for detecting and preventing human trafficking",
+            "Competed against 500+ participants from across the country",
+            "Successfully implemented and tested AI model for suspicious activity detection",
+            "Conducted real-world testing scenarios to validate the model's effectiveness",
+            "Worked in a team of four to deliver a complete solution within the hackathon timeframe"
+        ],
+        "media": [
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D5622AQGvSeTpH3TX9g/feedshare-shrink_800/feedshare-shrink_800/0/1729090774282?e=1743033600&v=beta&t=oVY5bmMvm6gm55ZyqIDls7ZudHrxVbCDPiOQEXkunFQ",
+                "caption": "Team presentation at NFC Hackathon"
+            },
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D5622AQELrfVMKorYJw/feedshare-shrink_800/feedshare-shrink_800/0/1729090774351?e=1743033600&v=beta&t=PMDgqkwJsEaFEfhNB21-YaVAiVkU9qx-r6YfnP9WUUc",
+                "caption": "Project demonstration and testing"
+            }
+        ],
+        "links": [
+            {
+                "url": "#",
+                "icon": "bx-link-external",
+                "text": "Project Details"
+            },
+            {
+                "url": "#",
+                "icon": "bx-video",
+                "text": "Demo Video"
+            }
+        ],
+        "team": [
+            "Pranav Narkhede",
+            "Aniruddh Sengupta",
+            "Rahul Dhanak",
+            "Aanchal Mehta"
+        ]
+    },
+    "knowcode-hackathon": {
+        "name": "Letter of Appreciation - KNOWCODE Hackathon",
+        "category": "Recognition",
+        "date": "February 2024",
+        "icon": "bx-medal",
+        "description": "Received Letter of Appreciation from KJ Somaiya Institute of Technology for successfully organizing KNOWCODE - Mumbai's First 36-hour Offline Hackathon, demonstrating exceptional leadership and organizational skills in collaboration with S4DS-KJSIT.",
+        "keyPoints": [
+            "Organized Mumbai's first-ever 36-hour offline hackathon",
+            "Managed event logistics and participant coordination",
+            "Collaborated with S4DS-KJSIT for successful execution",
+            "Facilitated a platform for innovation and learning",
+            "Demonstrated leadership in large-scale event management"
+        ],
+        "media": [
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D5622AQHLMZNv9Sw8eA/feedshare-shrink_800/B56ZTh913NHEAg-/0/1738957876272?e=1743033600&v=beta&t=fNazq4YbiB7MAptrE2ObweRDCzo1RiywAWYAeesjNj4",
+                "caption": "Letter of Appreciation from KJSIT"
+            },
+            {
+                "url": "https://i.postimg.cc/nV2fhyPZ/image.png",
+                "caption": "Recognition Certificate"
+            }
+        ],
+        "links": [
+            {
+                "url": "https://www.somaiya.edu/kjsit",
+                "icon": "bx-building-house",
+                "text": "KJ Somaiya Institute of Technology"
+            }
+        ]
+    },
+    "hackathons": {
+        "name": "Hackathon Achievements",
+        "category": "Competitive Programming",
+        "date": "2023-2024",
+        "icon": "bx-trophy",
+        "description": "A collection of notable hackathon achievements showcasing excellence in competitive programming, innovation, and technical problem-solving across various competitions.",
+        "keyPoints": [
+            "Winner at Code Odyssey 3.0 with ₹20,000 cash prize",
+            "2nd Runner-up at NFC TSEC CodeTantra Hackathon among 500+ participants",
+            "Runner Up at Project Development Boot Camp",
+            "Consistently demonstrated strong problem-solving and innovation skills",
+            "Developed multiple award-winning projects across different domains"
+        ],
+        "achievements": [
+            {
+                "name": "Code Odyssey 3.0 - Winner",
+                "organizer": "KJSIT",
+                "prize": "₹20,000",
+                "project": "TrackFit",
+                "description": "Developed an AI-powered fitness assistant with features like AR workout models, posture correction, and personalized meal planning",
+                "techStack": ["Flutter", "React.js", "Django", "AR Core", "OpenCV", "GAN"],
+                "media": [
+                    {
+                        "url": "https://media.licdn.com/dms/image/v2/D5622AQHAnZH6hx9yvA/feedshare-shrink_1280/feedshare-shrink_1280/0/1731005883684?e=1743033600&v=beta&t=y1K6LkIQXq47UsdGMGYk0U3XLjyyVnSIknl4TYPBRsY",
+                        "caption": "Code Odyssey 3.0 Victory"
+                    }
+                ]
+            },
+            {
+                "name": "NFC TSEC CodeTantra Hackathon - 2nd Runner-up",
+                "organizer": "TSEC",
+                "project": "Neerja",
+                "description": "Created an AI-powered human trafficking detection and prevention system, competing against 500+ participants",
+                "techStack": ["Flutter", "OpenCV", "PyTorch", "Django", "SQLite"],
+                "media": [
+                    {
+                        "url": "https://media.licdn.com/dms/image/v2/D5622AQGvSeTpH3TX9g/feedshare-shrink_800/feedshare-shrink_800/0/1729090774282?e=1743033600&v=beta&t=oVY5bmMvm6gm55ZyqIDls7ZudHrxVbCDPiOQEXkunFQ",
+                        "caption": "NFC Hackathon Presentation"
+                    }
+                ]
+            },
+            {
+                "name": "Project Development Boot Camp - Runner Up",
+                "organizer": "KJSIT",
+                "project": "Innovation Project",
+                "description": "Demonstrated technical excellence and innovative problem-solving capabilities"
+            }
+        ],
+        "media": [
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D5622AQHAnZH6hx9yvA/feedshare-shrink_1280/feedshare-shrink_1280/0/1731005883684?e=1743033600&v=beta&t=y1K6LkIQXq47UsdGMGYk0U3XLjyyVnSIknl4TYPBRsY",
+                "caption": "Code Odyssey 3.0 Victory Celebration"
+            },
+            {
+                "url": "https://media.licdn.com/dms/image/v2/D5622AQGvSeTpH3TX9g/feedshare-shrink_800/feedshare-shrink_800/0/1729090774282?e=1743033600&v=beta&t=oVY5bmMvm6gm55ZyqIDls7ZudHrxVbCDPiOQEXkunFQ",
+                "caption": "NFC TSEC Hackathon Team Presentation"
+            }
+        ],
+        "links": [
+            {
+                "url": "https://www.somaiya.edu/kjsit",
+                "icon": "bx-building-house",
+                "text": "KJSIT"
+            },
+            {
+                "url": "https://tsec.edu",
+                "icon": "bx-building-house",
+                "text": "TSEC"
+            }
+        ],
+        "stats": {
+            "totalHackathons": 3,
+            "totalPrizeMoney": "₹20,000+",
+            "participants": "500+",
+            "projectsDeveloped": 3
+        }
+    },
+    "hackathon-journey": {
+        "name": "Hackathon Journey: From Participant to Champion",
+        "category": "Personal Growth",
+        "date": "2023-2024",
+        "icon": "bx-bulb",
+        "description": "A comprehensive journey through hackathons, showcasing both learning experiences and victories. Each event contributed to my growth, from initial challenges to multiple championship victories, demonstrating the power of persistence and continuous improvement.",
+        "keyPoints": [
+            "Evolved from a first-time participant to multiple hackathon champion",
+            "Secured over ₹35,000 in prize money across competitions",
+            "Won prestigious competitions including Code Odyssey 3.0 and Neural Nexus",
+            "Built innovative solutions using cutting-edge technologies",
+            "Demonstrated excellence in both technical implementation and presentation"
+        ],
+        "experiences": [
+            {
+                "name": "Neural Nexus Hackathon",
+                "date": "February 2024",
+                "organizer": "Vijaya Bhoomi University",
+                "outcome": "Winner - ₹15,000 Prize",
+                "project": "Neural Innovation",
+                "highlight": "Developed cutting-edge AI/ML solution for real-world problem",
+                "techStack": ["TensorFlow", "PyTorch", "FastAPI", "React"],
+                "lesson": "Innovation combined with practical application leads to success",
+                "recognition": "First place with ₹15,000 cash prize",
+                "media": [
+                    {
+                        "url": "path_to_neural_nexus_image",
+                        "caption": "Neural Nexus Victory Moment"
+                    }
+                ]
+            },
+            {
+                "name": "Code Odyssey 3.0",
+                "date": "March 2024",
+                "organizer": "KJSIT",
+                "outcome": "Winner - ₹20,000 Prize",
+                "project": "TrackFit",
+                "highlight": "AI-powered fitness assistant with AR features",
+                "techStack": ["Flutter", "React.js", "Django", "AR Core", "OpenCV", "GAN"],
+                "lesson": "Perfect blend of innovation, execution, and presentation",
+                "recognition": "First place with highest prize money",
+                "media": [
+                    {
+                        "url": "https://media.licdn.com/dms/image/v2/D5622AQHAnZH6hx9yvA/feedshare-shrink_1280/feedshare-shrink_1280/0/1731005883684?e=1743033600&v=beta&t=y1K6LkIQXq47UsdGMGYk0U3XLjyyVnSIknl4TYPBRsY",
+                        "caption": "Code Odyssey Victory"
+                    }
+                ]
+            },
+            {
+                "name": "ACE Hackathon",
+                "date": "Late 2023",
+                "organizer": "ACE College",
+                "outcome": "Special Recognition",
+                "project": "AI Marketing Suite",
+                "highlight": "Innovative AI marketing tools with real-time analytics",
+                "techStack": ["Python", "TensorFlow", "React", "Node.js"],
+                "lesson": "Industry validation proves solution viability",
+                "recognition": "Google judge's special commendation",
+                "media": [
+                    {
+                        "url": "path_to_ace_image",
+                        "caption": "ACE Hackathon Presentation"
+                    }
+                ]
+            },
+            {
+                "name": "NFC TSEC CodeTantra",
+                "date": "March 2024",
+                "organizer": "TSEC",
+                "outcome": "2nd Runner-up",
+                "project": "Neerja",
+                "highlight": "AI-powered human trafficking detection system",
+                "techStack": ["Flutter", "OpenCV", "PyTorch", "Django"],
+                "lesson": "Social impact with technical innovation",
+                "recognition": "Top 3 among 500+ participants",
+                "media": [
+                    {
+                        "url": "https://media.licdn.com/dms/image/v2/D5622AQGvSeTpH3TX9g/feedshare-shrink_800/feedshare-shrink_800/0/1729090774282?e=1743033600&v=beta&t=oVY5bmMvm6gm55ZyqIDls7ZudHrxVbCDPiOQEXkunFQ",
+                        "caption": "NFC Hackathon Demo"
+                    }
+                ]
+            },
+            {
+                "name": "DJS S4DS Datathon",
+                "date": "Mid 2023",
+                "organizer": "DJ Sanghvi",
+                "outcome": "Finalist + Internship",
+                "project": "MLOps Pipeline",
+                "highlight": "Advanced MLOps solution for data processing",
+                "techStack": ["Python", "Docker", "Kubernetes", "MLflow"],
+                "lesson": "Opportunities come in many forms",
+                "recognition": "Secured internship with sponsor company",
+                "media": [
+                    {
+                        "url": "path_to_djs_image",
+                        "caption": "DJS Datathon Finals"
+                    }
+                ]
+            },
+            {
+                "name": "RAIT ACM KLEOS",
+                "date": "Early 2023",
+                "organizer": "RAIT College",
+                "outcome": "First Experience",
+                "project": "FontGen AI",
+                "highlight": "Font generation using GANs and VAEs",
+                "techStack": ["Flutter", "PyTorch", "GANs", "VAEs"],
+                "lesson": "Foundation for future successes",
+                "recognition": "Technical implementation appreciation",
+                "media": [
+                    {
+                        "url": "path_to_rait_image",
+                        "caption": "RAIT KLEOS Project Demo"
+                    }
+                ]
+            }
+        ],
+        "keyLessons": [
+            {
+                "title": "Technical Innovation",
+                "description": "Mastered and implemented cutting-edge technologies across diverse domains"
+            },
+            {
+                "title": "Solution Impact",
+                "description": "Created solutions that address real-world challenges effectively"
+            },
+            {
+                "title": "Growth Mindset",
+                "description": "Every experience, whether win or learn, contributed to overall success"
+            },
+            {
+                "title": "Leadership",
+                "description": "Evolved into a successful team leader and project manager"
+            }
+        ],
+        "impact": {
+            "technical": "Expertise in AI/ML, AR/VR, full-stack development, and emerging technologies",
+            "professional": "Accumulated ₹35,000+ in prizes and secured valuable opportunities",
+            "personal": "Transformed from first-time participant to consistent winner"
+        },
+        "stats": {
+            "totalHackathons": 6,
+            "totalPrizeMoney": "₹35,000+",
+            "participants": "1000+",
+            "projectsDeveloped": 6
+        }
+    }
+} 

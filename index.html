@@ -755,12 +755,24 @@
         <link rel="alternate" hreflang="x-default" href="https://praanav.in/">
         <meta http-equiv="content-language" content="en-IN">
 
+        <!-- Add Particle.js -->
+        <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+        
+        <!-- Add GSAP for animations -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+        
+        <!-- Add Three.js for 3D effects -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     </head>
     <body>
-        <!--===== HEADER =====-->
-       
-            <nav class="nav bd-grid" id="navbar" style="background-color: transparent; color: #ffffff; position: fixed; width: 100%; top: 0; z-index: 1000; font-size: 1.2rem;">
-
+        <!-- Add particle container at the start of body -->
+        <div id="particles-js"></div>
+        
+        <!-- Wrap all content in a container with higher z-index -->
+        <div class="content-wrapper">
+            <!--===== HEADER =====-->
+            <nav class="nav bd-grid" id="navbar">
                 <div class="nav__menu" id="nav-menu">
                     <ul class="nav__list">
                         <li class="nav__item" style="margin-bottom: 20px;"><a href="#home" class="nav__link active-link" style="color: #ffffff;">Home</a></li>
@@ -778,15 +790,13 @@
                     <i class='bx bx-menu' style="color: #ffffff;"></i>
                 </div>
             </nav>
-       
 
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home bd-grid" id="home">
-                <div class="home__content">
-                    <div class="home__data">
-                        <h1 class="home__title" style="font-family: 'Times New Roman', serif; font-size: 53px;">Hi,<br>I'm <span class="home__title-color">Pranav!</span><br> AI & Data Science Engineer</h1>
-
+            <main class="l-main">
+                <!--===== HOME =====-->
+                <section class="home bd-grid" id="home">
+                    <div class="home__content">
+                        <div class="home__data">
+                            <h1 class="home__title" style="font-family: 'Times New Roman', serif; font-size: 53px;">Hi,<br>I'm <span class="home__title-color">Pranav!</span><br> AI & Data Science Engineer</h1>
                         <div class="home__buttons">
                             <a href="#contact" class="button" style="color: rgb(0, 131, 231);">Contact</a>
                             <div class="resume__buttons">
@@ -813,7 +823,7 @@
                     
                     <div>
                         <h2 class="about__subtitle">I'm Pranav Narkhede</h2>
-                        <p class="about__text">A passionate <span class="about__text-color">AI and Data Science</span> student at K J Somaiya Institute of Technology, Mumbai. Currently pursuing my Bachelor of Technology with hands-on experience in Artificial Intelligence, Machine Learning, backend development, cloud hosting solutions, and App development.</p>           
+                        <p class="about__text">An experienced <span class="about__text-color">AI and Data Science</span> professional and freelancer. I am a student at K J Somaiya Institute of Technology, Mumbai, currently pursuing my Bachelor of Technology. I have hands-on experience in Artificial Intelligence, Machine Learning, backend development, cloud hosting solutions, and App development.</p>
                     </div>                                   
                 </div>
             </section>
@@ -890,9 +900,10 @@
 
                 <div class="experience__container">
                     <div class="experience__scroll">
-                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=drilldown';">
+                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=drilldown';" style="cursor: pointer; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 255, 0.1); position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00ffff, transparent);"></div>
                             <img src="https://media.licdn.com/dms/image/v2/D4D0BAQHC2I-dx3AsFQ/company-logo_200_200/company-logo_200_200/0/1697422305722?e=2147483647&v=beta&t=e8dFAPVP7CeQ464b7rzvKK-Nkz3rhGtS2c_xuh-O99g" alt="DrillDown" class="experience__company-logo">
-                            <h3 class="experience__title">DrillDown, Juhu</h3>
+                            <h3 class="experience__title" style="color: #00ffff;">DrillDown, Juhu</h3>
                             <p class="experience__subtitle">AI/ML Engineer</p>
                             <ul class="experience__list">
                                 <li>Developed AI tools for HoReCa (Hotel/Restaurant/Cafe) industry</li>
@@ -902,9 +913,10 @@
                             </ul>
                         </div>
 
-                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=teamvision';">
+                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=teamvision';" style="cursor: pointer; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 255, 0.1); position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00ffff, transparent);"></div>
                             <img src="https://media.licdn.com/dms/image/v2/D4D0BAQEaRgp34CWEhQ/company-logo_100_100/company-logo_100_100/0/1712213191588/team_vision_foundation_logo?e=1746057600&v=beta&t=ttV0xUH1PFHB6fpSIE4BNIyFwTvzKVXRlad8hLUX9i8" alt="Team Vision Foundation" class="experience__company-logo">
-                            <h3 class="experience__title">Team Vision Foundation</h3>
+                            <h3 class="experience__title" style="color: #00ffff;">Team Vision Foundation</h3>
                             <p class="experience__subtitle">Freelancer</p>
                             <ul class="experience__list">
                                 <li>Developed and updated Team Vision App for visually challenged users</li>
@@ -914,9 +926,10 @@
                             </ul>
                         </div>
 
-                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=gbl';">
+                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=gbl';" style="cursor: pointer; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 255, 0.1); position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00ffff, transparent);"></div>
                             <img src="https://media.licdn.com/dms/image/v2/D4D0BAQEWBUkTpsU3PQ/company-logo_100_100/company-logo_100_100/0/1681722780060/godavari_biorefineries_limited_logo?e=1746057600&v=beta&t=wjUjeUuexveQgicB70HHxuoZGC4lZ8vdchGEZiFzpqE" alt="Godavari Biorefineries Limited" class="experience__company-logo">
-                            <h3 class="experience__title">Godavari Biorefineries Limited</h3>
+                            <h3 class="experience__title" style="color: #00ffff;">Godavari Biorefineries Limited</h3>
                             <p class="experience__subtitle">App Developer and Data Analyst</p>
                             <ul class="experience__list">
                                 <li>Developed agricultural plot management mobile app</li>
@@ -926,9 +939,10 @@
                             </ul>
                         </div>
 
-                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=tsecond';">
+                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=tsecond';" style="cursor: pointer; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 255, 0.1); position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00ffff, transparent);"></div>
                             <img src="https://media.licdn.com/dms/image/v2/C4D0BAQGCwiXO7rf5Eg/company-logo_200_200/company-logo_200_200/0/1641818266048/tsecond_india_logo?e=1746057600&v=beta&t=z8HVsaFOa8Z4gmjIRO_mSgHc4rrIsxg6Az26L9fRmbA" alt="TSECond" class="experience__company-logo">
-                            <h3 class="experience__title">TSECond</h3>
+                            <h3 class="experience__title" style="color: #00ffff;">TSECond</h3>
                             <p class="experience__subtitle">Full Stack Developer</p>
                             <ul class="experience__list">
                                 <li>Developed quick commerce application using Flutter and Node.js</li>
@@ -938,9 +952,10 @@
                             </ul>
                         </div>
 
-                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=newleap';">
+                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=newleap';" style="cursor: pointer; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 255, 0.1); position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00ffff, transparent);"></div>
                             <img src="https://media.licdn.com/dms/image/v2/D4D0BAQGDBHeQWfIJsA/company-logo_100_100/company-logo_100_100/0/1701625419340?e=1746057600&v=beta&t=WDbyWVWIlWMfDL3E_QZ9MUYZCNERXJ9If8he_vlbWNI" alt="New Leap Labs" class="experience__company-logo">
-                            <h3 class="experience__title">New Leap Labs</h3>
+                            <h3 class="experience__title" style="color: #00ffff;">New Leap Labs</h3>
                             <p class="experience__subtitle">IoT Intern</p>
                             <ul class="experience__list">
                                 <li>Part of BeliefSat-0 satellite launch team with ISRO</li>
@@ -950,9 +965,10 @@
                             </ul>
                         </div>
 
-                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=s4ds';">
+                        <div class="experience__item" onclick="window.location.href='experience-template.html?id=s4ds';" style="cursor: pointer; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 255, 0.1); position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00ffff, transparent);"></div>
                             <img src="https://media.licdn.com/dms/image/v2/D4D0BAQE1Gv1dHwzGjw/company-logo_100_100/company-logo_100_100/0/1702977101147?e=1746057600&v=beta&t=N5jX0c4vPM7BUfIXmFe9d9VhP6hQh8ys94PA9G8FNDM" alt="S4DS-KJSIT" class="experience__company-logo">
-                            <h3 class="experience__title">S4DS, KJSIT</h3>
+                            <h3 class="experience__title" style="color: #00ffff;">S4DS, KJSIT</h3>
                             <p class="experience__subtitle">App Development Intern</p>
                             <ul class="experience__list">
                                 <li>Developed Android apps using Flutter framework</li>
@@ -1032,7 +1048,7 @@
                                         <ul class="work__list">
                                             <li><i class='bx bx-check-circle'></i> Human trafficking detection and prevention system</li>
                                             <li><i class='bx bx-check-circle'></i> Trained MobileNet & BiLSTM on 2000+ videos for activity detection</li>
-                                            <li><i class='bx bx-code-alt'></i> <strong>Tech Stack:</strong> Flutter, OpenCV, pytorch,Django,SQLite</s></li>
+                                            <li><i class='bx bx-code-alt'></i> <strong>Tech Stack:</strong> Flutter, OpenCV, pytorch,Django,SQLite</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -1089,7 +1105,7 @@
                             <div class="work__item" itemprop="hasPart" itemscope itemtype="http://schema.org/CreativeWork" onclick="window.location.href='project-template.html?id=trackfit';" style="cursor: pointer;">
                                 <div class="work__img-container">
                                     <img 
-                                        src="assets/img/trackfit.png" 
+                                        src="https://i.postimg.cc/C5g1HLPr/e1712173-b023-4dac-8573-0895dd78a184.webp" 
                                         alt="TrackFit"
                                         loading="lazy"
                                         class="work__img-actual"
@@ -1137,29 +1153,59 @@
             </section>
             
             <!--===== ACHIEVEMENTS ====-->
-            <section class="achievements section" id="achievements" onclick="window.location.href='https://www.linkedin.com/in/pranav-narkhede-15905b327/details/honors/';" style="cursor: pointer;">
+            <section class="achievements section" id="achievements">
                 <h2 class="section-title">Achievements</h2>
 
                 <div class="achievements__container bd-grid">
-                    <div class="achievements__item">
-                        <i class='bx bx-medal achievements__icon'></i>
-                        <h3 class="achievements__title">ISRO Recognition</h3>
-                        <p class="achievements__description">Letter of Appreciation for contribution to Belief Sat 0 satellite project which was launched by ISRO India</p>
+                    <div class="achievements__item" onclick="window.location.href='achievements-template.html?id=beliefsat';" style="cursor: pointer; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 255, 0.1); position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00ffff, transparent);"></div>
+                        <i class='bx bx-satellite achievements__icon' style="color: #00ffff; font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                        <h3 class="achievements__title" style="color: #00ffff; margin-bottom: 1.5rem; font-size: 1.5rem;">Space Technology Achievement</h3>
+                        <p class="achievements__description"><strong style="color: #00ffff;">🛰️ ISRO Recognition</strong> - Letter of Appreciation for contribution to BeliefSat-0 satellite project, successfully launched by ISRO India onboard PSLV C-58 mission</p>
                     </div>
 
-                    <div class="achievements__item">
-                        <i class='bx bx-trophy achievements__icon'></i>
-                        <h3 class="achievements__title">Hackathon Success</h3>
-                        <ul class="achievements__list">
-                            <li>Winner at Code Odyssey Hackathon - KJSIT</li>
-                            <li>2nd Runner Up - Need for Code Hackathon</li>
-                            <li>Runner Up - Project Development Boot Camp</li>
-                        </ul>
+                    <div class="achievements__item" onclick="window.location.href='journey-template.html';" style="cursor: pointer; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 255, 0.1); position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00ffff, transparent);"></div>
+                        <i class='bx bx-trophy achievements__icon' style="color: #00ffff; font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                        <h3 class="achievements__title" style="color: #00ffff; margin-bottom: 1.5rem; font-size: 1.5rem;">Hackathon Journey & Achievements</h3>
+                        <div class="achievements__description">
+                            <div style="background: rgba(0, 255, 255, 0.05); padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                                <h4 style="color: #00ffff; margin-bottom: 0.5rem;">🏆 Major Victories</h4>
+                                <ul class="achievements__list" style="margin-bottom: 1rem;">
+                                    <li><strong style="color: #00ffff;">Code Odyssey 3.0 Champion</strong> - First place with ₹20,000 prize for TrackFit</li>
+                                    <li><strong style="color: #00ffff;">NFC TSEC Hackathon</strong> - 2nd Runner-up among 500+ participants</li>
+                                    <li><strong style="color: #00ffff;">KNOWCODE Organization</strong> - Led Mumbai's first 36-hour hackathon</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="background: rgba(0, 255, 255, 0.05); padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                                <h4 style="color: #00ffff; margin-bottom: 0.5rem;">🌟 Key Highlights</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin-bottom: 0.5rem;"><i class='bx bx-check' style="color: #00ffff;"></i> Multiple winning projects in AI/ML domain</li>
+                                    <li style="margin-bottom: 0.5rem;"><i class='bx bx-check' style="color: #00ffff;"></i> Recognition from industry experts</li>
+                                    <li><i class='bx bx-check' style="color: #00ffff;"></i> Growth from participant to organizer</li>
+                                </ul>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                                <span style="background: rgba(0, 255, 255, 0.1); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">
+                                    <i class='bx bx-medal'></i> 4+ Victories
+                                </span>
+                                <span style="background: rgba(0, 255, 255, 0.1); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">
+                                    <i class='bx bx-group'></i> 500+ Participants
+                                </span>
+                                <span style="background: rgba(0, 255, 255, 0.1); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">
+                                    <i class='bx bx-code-alt'></i> AI/ML Focus
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="achievements__item">
-                        <i class='bx bx-medal achievements__icon'></i>
-                        <h3 class="achievements__title">Organising Mumbai's First 36 Hour Hackathon</h3>
-                        <p class="achievements__description">Letter of Appreciation for organising Mumbai's First 36 Hour Hackathon with 300+ participants and 10+ sponsors</p>
+
+                    <div class="achievements__item" onclick="window.location.href='achievements-template.html?id=knowcode-hackathon';" style="cursor: pointer; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 255, 0.1); position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00ffff, transparent);"></div>
+                        <i class='bx bx-medal achievements__icon' style="color: #00ffff; font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                        <h3 class="achievements__title" style="color: #00ffff; margin-bottom: 1.5rem; font-size: 1.5rem;">Event Organization Excellence</h3>
+                        <p class="achievements__description"><strong style="color: #00ffff;">🎖️ Letter of Appreciation</strong> for organizing Mumbai's First 36-Hour Hackathon "KNOWCODE" at KJSIT with 300+ participants and 10+ sponsors</p>
                     </div>
                 </div>
             </section>
@@ -1211,36 +1257,45 @@
 
                     <div class="contact__space"></div>
 
-                    <!-- Enhanced Contact Form -->
+                    <!-- Enhanced Contact Form with Modern Design -->
                     <form action="https://api.web3forms.com/submit" method="POST" class="contact__form" 
-                          style="background: rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);">
+                          style="background: rgba(0, 0, 0, 0.3); padding: 40px; border-radius: 20px; backdrop-filter: blur(10px); 
+                                 border: 1px solid rgba(0, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0, 255, 255, 0.1);">
                         <input type="hidden" name="access_key" value="801a49b9-dce9-462f-868f-08c85fb90dc5">
                         
-                        <div style="margin-bottom: 20px;">
-                            <input type="text" name="name" placeholder="Your Name" class="contact__input" required
-                                   style="width: 100%; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; 
-                                          background: rgba(255, 255, 255, 0.05); color: white; transition: all 0.3s ease;">
+                        <div class="input-group" style="position: relative; margin-bottom: 25px;">
+                            <i class='bx bx-user' style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #00ffff; font-size: 20px;"></i>
+                            <input type="text" name="name" placeholder="Your Name" required
+                                   style="width: 100%; padding: 15px 15px 15px 45px; border: 1px solid rgba(0, 255, 255, 0.1); border-radius: 12px; 
+                                          background: rgba(255, 255, 255, 0.05); color: white; font-size: 16px; transition: all 0.3s ease;
+                                          outline: none; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
                         </div>
                         
-                        <div style="margin-bottom: 20px;">
-                            <input type="email" name="email" placeholder="Your Email" class="contact__input" required
-                                   style="width: 100%; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; 
-                                          background: rgba(255, 255, 255, 0.05); color: white; transition: all 0.3s ease;">
+                        <div class="input-group" style="position: relative; margin-bottom: 25px;">
+                            <i class='bx bx-envelope' style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #00ffff; font-size: 20px;"></i>
+                            <input type="email" name="email" placeholder="Your Email" required
+                                   style="width: 100%; padding: 15px 15px 15px 45px; border: 1px solid rgba(0, 255, 255, 0.1); border-radius: 12px; 
+                                          background: rgba(255, 255, 255, 0.05); color: white; font-size: 16px; transition: all 0.3s ease;
+                                          outline: none; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
                         </div>
                         
-                        <div style="margin-bottom: 20px;">
-                            <textarea name="message" rows="6" placeholder="Your Message" class="contact__input" required
-                                      style="width: 100%; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; 
-                                             background: rgba(255, 255, 255, 0.05); color: white; transition: all 0.3s ease;"></textarea>
+                        <div class="input-group" style="position: relative; margin-bottom: 25px;">
+                            <i class='bx bx-message-detail' style="position: absolute; left: 15px; top: 20px; color: #00ffff; font-size: 20px;"></i>
+                            <textarea name="message" rows="6" placeholder="Your Message" required
+                                      style="width: 100%; padding: 15px 15px 15px 45px; border: 1px solid rgba(0, 255, 255, 0.1); border-radius: 12px; 
+                                             background: rgba(255, 255, 255, 0.05); color: white; font-size: 16px; transition: all 0.3s ease;
+                                             outline: none; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); resize: vertical;"></textarea>
                         </div>
 
                         <input type="hidden" name="subject" value="New Portfolio Contact">
                         <input type="hidden" name="redirect" value="thanks.html">
                         
-                        <button type="submit" class="contact__button button" 
-                                style="width: 100%; padding: 12px; background: linear-gradient(45deg, #2196F3, #00BCD4); 
-                                       border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; 
-                                       transition: all 0.3s ease;">
+                        <button type="submit" 
+                                style="width: 100%; padding: 15px; background: linear-gradient(45deg, #00ffff, #2196F3); border: none; 
+                                       border-radius: 12px; color: white; font-weight: bold; font-size: 16px; cursor: pointer; 
+                                       transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
+                                       position: relative; overflow: hidden;">
+                            <i class='bx bx-send' style="margin-right: 8px;"></i>
                             Send Message
                         </button>
                     </form>

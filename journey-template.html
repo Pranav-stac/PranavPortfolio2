@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Journey - Portfolio</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .journey-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .journey-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .journey-title {
+            font-size: 2.5rem;
+            color: var(--first-color);
+            margin-bottom: 1rem;
+        }
+
+        .journey-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-color-light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .key-point {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .key-point:hover {
+            transform: translateY(-5px);
+        }
+
+        .key-point i {
+            font-size: 2rem;
+            color: var(--first-color);
+            margin-bottom: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 4rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--first-color);
+            opacity: 0.3;
+        }
+
+        .experience-card {
+            position: relative;
+            width: calc(50% - 2rem);
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .experience-card:nth-child(odd) {
+            margin-left: auto;
+            margin-right: 2rem;
+        }
+
+        .experience-card:nth-child(even) {
+            margin-right: auto;
+            margin-left: 2rem;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            width: 1rem;
+            height: 1rem;
+            background: var(--first-color);
+            border-radius: 50%;
+            top: 50%;
+        }
+
+        .experience-card:nth-child(odd)::before {
+            left: -2.5rem;
+            transform: translateY(-50%);
+        }
+
+        .experience-card:nth-child(even)::before {
+            right: -2.5rem;
+            transform: translateY(-50%);
+        }
+
+        .experience-name {
+            font-size: 1.2rem;
+            color: var(--first-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-outcome {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-highlight {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .experience-lesson {
+            font-style: italic;
+            color: var(--text-color-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-recognition {
+            background: rgba(0, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .key-lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .lesson-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-card:hover {
+            transform: scale(1.05);
+        }
+
+        .lesson-title {
+            color: var(--first-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .impact-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .impact-item {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.5rem;
+        }
+
+        .impact-title {
+            color: var(--first-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        @media screen and (max-width: 768px) {
+            .timeline::before {
+                left: 1rem;
+            }
+
+            .experience-card {
+                width: calc(100% - 3rem);
+                margin: 2rem 0 2rem 3rem !important;
+            }
+
+            .experience-card::before {
+                left: -2rem !important;
+            }
+
+            .journey-container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <div class="content-wrapper">
+        <header class="l-header">
+            <nav class="nav bd-grid" id="nav">
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#home" class="nav__link" style="color: #ffffff;">Home</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#about" class="nav__link" style="color: #ffffff;">About</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#skills" class="nav__link" style="color: #ffffff;">Skills</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#freelancing" class="nav__link" style="color: #ffffff;">Freelance</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#experience" class="nav__link" style="color: #ffffff;">Experience</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#work" class="nav__link" style="color: #ffffff;">Work</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#achievements" class="nav__link active-link" style="color: #ffffff;">Achievements</a></li>
+                        <li class="nav__item" style="margin-bottom: 15px;"><a href="index.html#contact" class="nav__link" style="color: #ffffff;">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav__toggle" id="nav-toggle" onclick="toggleNavbar()">
+                    <i class='bx bx-menu' style="color: #ffffff;"></i>
+                </div>
+            </nav>
+        </header>
+
+        <main class="l-main">
+            <div class="journey-container">
+                <div class="journey-header">
+                    <h1 class="journey-title">My Hackathon Journey</h1>
+                    <p class="journey-subtitle">A story of growth, resilience, and continuous learning through challenges</p>
+                </div>
+
+                <div class="key-points" id="keyPoints">
+                    <!-- Key points will be loaded here -->
+                </div>
+
+                <div class="timeline" id="timeline">
+                    <!-- Experience cards will be loaded here -->
+                </div>
+
+                <div class="key-lessons" id="keyLessons">
+                    <!-- Key lessons will be loaded here -->
+                </div>
+
+                <div class="impact-section">
+                    <h2 class="section-title">Impact & Growth</h2>
+                    <div class="impact-grid" id="impactGrid">
+                        <!-- Impact items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Particle.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Add ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <!-- Add GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Add main.js for initialization -->
+    <script src="assets/js/main.js"></script>
+
+    <script>
+        // Load journey data
+        fetch('assets/js/achievements.json')
+            .then(response => response.json())
+            .then(data => {
+                const journey = data['hackathon-journey'];
+                
+                // Load key points
+                const keyPoints = document.getElementById('keyPoints');
+                keyPoints.innerHTML = journey.keyPoints.map((point, index) => `
+                    <div class="key-point">
+                        <i class='bx bx-${['bulb', 'target-lock', 'trophy', 'trending-up', 'brain'][index]}'></i>
+                        <p>${point}</p>
+                    </div>
+                `).join('');
+
+                // Load experiences
+                const timeline = document.getElementById('timeline');
+                timeline.innerHTML = journey.experiences.map(exp => `
+                    <div class="experience-card">
+                        <h3 class="experience-name">${exp.name}</h3>
+                        <span class="experience-outcome">${exp.outcome}</span>
+                        <p class="experience-highlight">${exp.highlight}</p>
+                        <p class="experience-lesson">${exp.lesson}</p>
+                        <div class="experience-recognition">${exp.recognition}</div>
+                    </div>
+                `).join('');
+
+                // Load key lessons
+                const keyLessons = document.getElementById('keyLessons');
+                keyLessons.innerHTML = journey.keyLessons.map(lesson => `
+                    <div class="lesson-card">
+                        <h3 class="lesson-title">${lesson.title}</h3>
+                        <p>${lesson.description}</p>
+                    </div>
+                `).join('');
+
+                // Load impact
+                const impactGrid = document.getElementById('impactGrid');
+                Object.entries(journey.impact).forEach(([key, value]) => {
+                    const div = document.createElement('div');
+                    div.className = 'impact-item';
+                    div.innerHTML = `
+                        <h3 class="impact-title">${key.charAt(0).toUpperCase() + key.slice(1)} Impact</h3>
+                        <p>${value}</p>
+                    `;
+                    impactGrid.appendChild(div);
+                });
+            })
+            .catch(error => console.error('Error loading journey data:', error));
+
+        function toggleNavbar() {
+            const nav = document.getElementById('nav-menu');
+            nav.classList.toggle('show');
+        }
+
+        // Mobile menu toggle
+        const navMenu = document.getElementById('nav-menu');
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.querySelectorAll('.nav__link');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html> 

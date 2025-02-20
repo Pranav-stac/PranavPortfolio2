@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Dynamic SEO Meta Tags -->
+    <title id="achievement-title">Achievements | Pranav Narkhede</title>
+    <meta name="description" id="achievement-description" content="">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <!-- Box Icons -->
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    
+    <style>
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .achievement-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .achievement-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            color: var(--first-color);
+        }
+
+        .achievement-info {
+            flex: 1;
+        }
+
+        .achievement-name {
+            font-size: 2rem;
+            color: var(--first-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-category {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-date {
+            font-size: 1rem;
+            color: var(--text-color-light);
+        }
+
+        .achievement-details {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--first-color);
+            margin-bottom: 1rem;
+        }
+
+        .achievement-description {
+            color: var(--text-color);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .key-points {
+            list-style: none;
+            padding: 0;
+        }
+
+        .key-points li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-color);
+        }
+
+        .key-points li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--first-color);
+        }
+
+        .media-section {
+            margin-top: 2rem;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .media-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .links-section {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .achievement-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-link:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .back-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--first-color);
+            color: var(--second-color);
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .back-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+        }
+
+        @media screen and (max-width: 768px) {
+            .achievement-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .achievement-icon {
+                font-size: 2.5rem;
+            }
+
+            .media-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <div class="content-wrapper">
+        <!-- Add navigation bar -->
+        <header class="l-header">
+            <nav class="nav bd-grid" id="nav">
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#home" class="nav__link" style="color: #ffffff;">Home</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#about" class="nav__link" style="color: #ffffff;">About</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#skills" class="nav__link" style="color: #ffffff;">Skills</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#freelancing" class="nav__link" style="color: #ffffff;">Freelance</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#experience" class="nav__link" style="color: #ffffff;">Experience</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#work" class="nav__link" style="color: #ffffff;">Work</a></li>
+                        <li class="nav__item" style="margin-bottom: 20px;"><a href="index.html#achievements" class="nav__link active-link" style="color: #ffffff;">Achievements</a></li>
+                        <li class="nav__item" style="margin-bottom: 15px;"><a href="index.html#contact" class="nav__link" style="color: #ffffff;">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav__toggle" id="nav-toggle" onclick="toggleNavbar()">
+                    <i class='bx bx-menu' style="color: #ffffff;"></i>
+                </div>
+            </nav>
+        </header>
+
+        <main class="achievement-container">
+            <div class="achievement-header">
+                <i class='bx bx-trophy achievement-icon' id="achievementIcon"></i>
+                <div class="achievement-info">
+                    <h1 class="achievement-name" id="achievementName"></h1>
+                    <h2 class="achievement-category" id="achievementCategory"></h2>
+                    <p class="achievement-date" id="achievementDate"></p>
+                </div>
+            </div>
+
+            <div class="achievement-details">
+                <div class="description-section">
+                    <h3 class="section-title">Description</h3>
+                    <p class="achievement-description" id="achievementDescription"></p>
+                </div>
+
+                <div class="highlights-section">
+                    <h3 class="section-title">Key Highlights</h3>
+                    <ul class="key-points" id="keyPoints">
+                    </ul>
+                </div>
+
+                <div class="media-section" id="mediaSection">
+                    <h3 class="section-title">Media & Certificates</h3>
+                    <div class="media-grid" id="mediaGrid">
+                    </div>
+                </div>
+
+                <div class="links-section" id="linksSection">
+                    <!-- Links will be added dynamically -->
+                </div>
+            </div>
+        </main>
+
+        <a href="index.html#achievements" class="back-button" title="Back to Achievements">
+            <i class='bx bx-arrow-back'></i>
+        </a>
+    </div>
+
+    <!-- Add navigation toggle script -->
+    <script>
+        function toggleNavbar() {
+            const nav = document.getElementById('nav-menu');
+            nav.classList.toggle('show');
+        }
+
+        // Mobile menu toggle
+        const navMenu = document.getElementById('nav-menu');
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.querySelectorAll('.nav__link');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+    </script>
+
+    <!-- Add Particle.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Add ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <!-- Add GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Add main.js for initialization -->
+    <script src="assets/js/main.js"></script>
+
+    <script>
+        // Load achievement data
+        async function loadAchievementData() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const achievementId = urlParams.get('id');
+                
+                const response = await fetch('assets/js/achievements.json');
+                const data = await response.json();
+                
+                const achievement = data[achievementId];
+                if (!achievement) {
+                    throw new Error('Achievement not found');
+                }
+                
+                updateAchievementPage(achievement);
+                
+            } catch (error) {
+                console.error('Error loading achievement data:', error);
+                // Handle error - show error message or redirect
+            }
+        }
+
+        // Update page content
+        function updateAchievementPage(achievement) {
+            // Update meta tags
+            document.title = `${achievement.name} | Pranav Narkhede`;
+            document.getElementById('achievement-description').content = achievement.description;
+            
+            // Update achievement info
+            document.getElementById('achievementIcon').className = `bx ${achievement.icon} achievement-icon`;
+            document.getElementById('achievementName').textContent = achievement.name;
+            document.getElementById('achievementCategory').textContent = achievement.category;
+            document.getElementById('achievementDate').textContent = achievement.date;
+            document.getElementById('achievementDescription').textContent = achievement.description;
+            
+            // Update key points
+            const keyPointsList = document.getElementById('keyPoints');
+            keyPointsList.innerHTML = achievement.keyPoints.map(point => 
+                `<li>${point}</li>`
+            ).join('');
+            
+            // Update media section
+            const mediaSection = document.getElementById('mediaSection');
+            const mediaGrid = document.getElementById('mediaGrid');
+            
+            if (achievement.media && achievement.media.length > 0) {
+                mediaGrid.innerHTML = achievement.media.map(item => `
+                    <div class="media-item">
+                        <img src="${item.url}" alt="${item.caption}" loading="lazy">
+                    </div>
+                `).join('');
+                mediaSection.style.display = 'block';
+            } else {
+                mediaSection.style.display = 'none';
+            }
+            
+            // Update links section
+            const linksSection = document.getElementById('linksSection');
+            
+            if (achievement.links && achievement.links.length > 0) {
+                linksSection.innerHTML = achievement.links.map(link => `
+                    <a href="${link.url}" class="achievement-link" target="_blank">
+                        <i class='bx ${link.icon}'></i>
+                        ${link.text}
+                    </a>
+                `).join('');
+            }
+        }
+
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', loadAchievementData);
+    </script>
+</body>
+</html> 

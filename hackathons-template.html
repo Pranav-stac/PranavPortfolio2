@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Achievements - Portfolio</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .hackathons-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--first-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateX(10px);
+        }
+
+        .achievement-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .prize-badge {
+            background: var(--first-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .media-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .media-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .links-section {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .link-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: background 0.3s ease;
+        }
+
+        .link-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @media screen and (max-width: 768px) {
+            .hackathons-container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+
+            .achievement-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="l-header">
+        <nav class="nav bd-grid">
+            <div>
+                <a href="index.html" class="nav__logo">Portfolio</a>
+            </div>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html#home" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="index.html#achievements" class="nav__link">Achievements</a></li>
+                </ul>
+            </div>
+
+            <div class="nav__toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="l-main">
+        <div class="hackathons-container">
+            <h1 class="section-title">Hackathon Achievements</h1>
+            <p class="section-subtitle">A journey of innovation and excellence</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalHackathons">3</div>
+                    <div class="stat-label">Hackathons</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="prizeMoney">₹20,000+</div>
+                    <div class="stat-label">Prize Money</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="participants">500+</div>
+                    <div class="stat-label">Participants</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="projects">3</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+            </div>
+
+            <div id="achievements-list">
+                <!-- Achievements will be dynamically loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Fetch and display achievements
+        fetch('assets/js/achievements.json')
+            .then(response => response.json())
+            .then(data => {
+                const hackathons = data.hackathons;
+                
+                // Update stats
+                document.getElementById('totalHackathons').textContent = hackathons.stats.totalHackathons;
+                document.getElementById('prizeMoney').textContent = hackathons.stats.totalPrizeMoney;
+                document.getElementById('participants').textContent = hackathons.stats.participants;
+                document.getElementById('projects').textContent = hackathons.stats.projectsDeveloped;
+
+                // Display achievements
+                const achievementsList = document.getElementById('achievements-list');
+                hackathons.achievements.forEach(achievement => {
+                    const card = document.createElement('div');
+                    card.className = 'achievement-card';
+                    
+                    let mediaHTML = '';
+                    if (achievement.media && achievement.media.length > 0) {
+                        mediaHTML = `
+                            <div class="media-gallery">
+                                ${achievement.media.map(item => `
+                                    <div class="media-item">
+                                        <img src="${item.url}" alt="${item.caption}">
+                                        <div class="media-caption">${item.caption}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+
+                    let techStackHTML = '';
+                    if (achievement.techStack) {
+                        techStackHTML = `
+                            <div class="tech-stack">
+                                ${achievement.techStack.map(tech => `
+                                    <span class="tech-tag">${tech}</span>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+
+                    card.innerHTML = `
+                        <div class="achievement-header">
+                            <h2>${achievement.name}</h2>
+                            ${achievement.prize ? `<span class="prize-badge">${achievement.prize}</span>` : ''}
+                        </div>
+                        <p><strong>Organizer:</strong> ${achievement.organizer}</p>
+                        <p><strong>Project:</strong> ${achievement.project}</p>
+                        <p>${achievement.description}</p>
+                        ${techStackHTML}
+                        ${mediaHTML}
+                    `;
+
+                    achievementsList.appendChild(card);
+                });
+            })
+            .catch(error => console.error('Error loading achievements:', error));
+
+        // Mobile menu toggle
+        const navMenu = document.getElementById('nav-menu');
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.querySelectorAll('.nav__link');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html> 

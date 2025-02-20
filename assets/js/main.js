@@ -46,96 +46,153 @@ function scrollActive(){
 }
 window.addEventListener('scroll', scrollActive)
 
-// Experience items mobile layout
-function adjustMobileLayout() {
-    document.querySelectorAll('.experience__item').forEach(item => {
-        const logo = item.querySelector('.experience__company-logo');
-        const title = item.querySelector('.experience__title');
-        const subtitle = item.querySelector('.experience__subtitle');
-        const list = item.querySelector('.experience__list');
-
-        if (logo && title && subtitle && list) {
-            const headerSection = document.createElement('div');
-            headerSection.style.cssText = `
-                display: flex;
-                align-items: center;
-                gap: 1rem;
-                padding-bottom: 0.75rem;
-                margin-bottom: 0.75rem;
-                border-bottom: 1px solid rgba(0,0,0,0.1);
-                width: 100%;
-            `;
-
-            logo.style.cssText = `
-                width: 50px;
-                height: 50px;
-                object-fit: cover;
-                border-radius: 8px;
-                flex-shrink: 0;
-            `;
-
-            const titleContainer = document.createElement('div');
-            titleContainer.style.cssText = `
-                display: flex;
-                flex-direction: column;
-                gap: 0.25rem;
-            `;
-
-            title.style.margin = '0';
-            title.style.fontSize = '1rem';
-            subtitle.style.margin = '0';
-            subtitle.style.fontSize = '0.9rem';
-            subtitle.style.opacity = '0.8';
-
-            titleContainer.appendChild(title);
-            titleContainer.appendChild(subtitle);
-            headerSection.appendChild(logo);
-            headerSection.appendChild(titleContainer);
-
-            const contentSection = document.createElement('div');
-            contentSection.style.cssText = `
-                width: 100%;
-                padding-left: 0.25rem;
-            `;
-            contentSection.appendChild(list);
-
-            item.innerHTML = '';
-            item.appendChild(headerSection);
-            item.appendChild(contentSection);
-
-            const onclick = item.getAttribute('onclick');
-            if (onclick) {
-                item.setAttribute('onclick', onclick);
-            }
+/*==================== SMOOTH SCROLL ====================*/
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            const offsetTop = target.offsetTop - 70; // Adjust for header height
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
         }
     });
+});
+
+/*==================== PARTICLES INITIALIZATION ====================*/
+function initializeParticles() {
+    if (typeof particlesJS === 'undefined') {
+        console.warn('Particles.js is not loaded');
+        return;
+    }
+
+    const particlesContainer = document.getElementById('particles-js');
+    if (!particlesContainer) {
+        console.warn('Particles container not found');
+        return;
+    }
+
+    // Clear any existing particles
+    if (window.pJSDom && window.pJSDom.length > 0) {
+        window.pJSDom = [];
+    }
+
+    try {
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 150,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: '#00ffff'
+                },
+                shape: {
+                    type: 'circle'
+                },
+                opacity: {
+                    value: 0.3,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 1,
+                        opacity_min: 0.1,
+                        sync: false
+                    }
+                },
+                size: {
+                    value: 3,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 2,
+                        size_min: 0.1,
+                        sync: false
+                    }
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#00ffff',
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'bounce',
+                    bounce: true,
+                    attract: {
+                        enable: true,
+                        rotateX: 600,
+                        rotateY: 600
+                    }
+                }
+            },
+            interactivity: {
+                detect_on: 'window',
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: 'grab'
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: 'push'
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 200,
+                        line_linked: {
+                            opacity: 0.4
+                        }
+                    },
+                    push: {
+                        particles_nb: 4
+                    }
+                }
+            },
+            retina_detect: true
+        });
+        console.log('Particles.js initialized successfully');
+    } catch (error) {
+        console.error('Error initializing particles.js:', error);
+    }
 }
 
-// Remove all animation code and make content immediately visible
+/*==================== INITIALIZE ON LOAD ====================*/
 document.addEventListener('DOMContentLoaded', function() {
-    // Make all content visible immediately
-    document.querySelectorAll('section, .experience__item, .work__item, .achievements__item, .skills__data, .home__data, .about__img, .home__img').forEach(el => {
-        el.style.opacity = '1';
-        el.style.visibility = 'visible';
-        el.style.transform = 'none';
-    });
+    // Initialize particles first
+    initializeParticles();
 
-    // Adjust mobile layout
-    adjustMobileLayout();
-
-    // Handle navigation
-    document.querySelectorAll('.experience__item, .work__item').forEach(item => {
-        item.style.cursor = 'pointer';
-        item.addEventListener('click', function(e) {
-            e.preventDefault();
-            const href = this.getAttribute('onclick')?.toString().match(/window\.location\.href='([^']+)'/)?.[1];
-            if (href) {
-                const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
-                sessionStorage.setItem('lastScrollPos', scrollPos.toString());
-                window.location.href = href;
+    // Handle navigation items if they exist
+    const navItems = document.querySelectorAll('.experience__item, .work__item');
+    if (navItems.length > 0) {
+        navItems.forEach(item => {
+            if (item) {
+                item.style.cursor = 'pointer';
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('onclick')?.toString().match(/window\.location\.href='([^']+)'/)?.[1];
+                    if (href) {
+                        const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
+                        sessionStorage.setItem('lastScrollPos', scrollPos.toString());
+                        window.location.href = href;
+                    }
+                });
             }
         });
-    });
+    }
 
     // Restore scroll position if needed
     if (document.referrer.includes(window.location.origin)) {
@@ -148,5 +205,19 @@ document.addEventListener('DOMContentLoaded', function() {
             sessionStorage.removeItem('lastScrollPos');
         }
     }
+});
+
+/*==================== HANDLE RESIZE ====================*/
+let resizeTimeout;
+window.addEventListener('resize', function() {
+    // Clear the timeout if it exists
+    if (resizeTimeout) {
+        clearTimeout(resizeTimeout);
+    }
+    
+    // Set a new timeout to reinitialize particles
+    resizeTimeout = setTimeout(function() {
+        initializeParticles();
+    }, 250); // Wait for 250ms after resize ends
 });
 

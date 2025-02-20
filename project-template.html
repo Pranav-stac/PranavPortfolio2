@@ -594,146 +594,187 @@
                 min-width: 100px;
             }
         }
+
+        /* Add these styles at the top of your existing styles */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Update project-container styles */
+        .project-container {
+            position: relative;
+            z-index: 2;
+        }
     </style>
 </head>
 <body>
-    <!-- Loading State -->
-    <div class="loading" id="loading"></div>
-    
-    <!-- Error State -->
-    <div class="error-state" id="errorState">
-        <h2>Project Not Found</h2>
-        <p>Sorry, we couldn't find the project you're looking for.</p>
-        <a href="index.html#work" class="project-link">
-            <i class='bx bx-home'></i> Return to Projects
-        </a>
-    </div>
+    <!-- Add particle container at the start of body -->
+    <div id="particles-js"></div>
 
-    <main class="project-container" id="projectContainer" style="display: none;">
-        <div class="project-header">
-            <h1 class="project-title" id="projectName">Project Name</h1>
-            <p class="project-subtitle" id="projectTagline">Project Tagline</p>
-        </div>
+    <!-- Wrap all content in a container with higher z-index -->
+    <div class="content-wrapper">
+        <!-- Loading State -->
+        <div class="loading" id="loading"></div>
         
-        <div class="project-image-container">
-            <img src="" alt="" class="project-image" id="projectImage">
+        <!-- Error State -->
+        <div class="error-state" id="errorState">
+            <h2>Project Not Found</h2>
+            <p>Sorry, we couldn't find the project you're looking for.</p>
+            <a href="index.html#work" class="project-link">
+                <i class='bx bx-home'></i> Return to Projects
+            </a>
         </div>
-        
-        <div class="screenshots-gallery" id="screenshotsGallery" style="display: none;">
-            <h2 class="section-title">
-                <i class='bx bx-images'></i>
-                Project Screenshots
-            </h2>
-            <div class="screenshots-grid" id="screenshotsGrid">
-                <!-- Screenshots will be inserted here dynamically -->
-            </div>
-        </div>
-        
-        <div class="team-photos" id="teamPhotos" style="display: none;">
-            <h2 class="section-title">
-                <i class='bx bx-group'></i>
-                Team Photos
-            </h2>
-            <div class="team-photos-grid" id="teamPhotosGrid">
-                <!-- Team photos will be inserted here dynamically -->
-            </div>
-        </div>
-        
-        <div class="project-content">
-            <div class="project-section">
-                <h2 class="section-title">
-                    <i class='bx bx-info-circle'></i>
-                    Overview
-                </h2>
-                <p id="projectOverview">Project overview text goes here.</p>
+
+        <main class="project-container" id="projectContainer" style="display: none;">
+            <div class="project-header">
+                <h1 class="project-title" id="projectName">Project Name</h1>
+                <p class="project-subtitle" id="projectTagline">Project Tagline</p>
             </div>
             
-            <div class="project-section">
+            <div class="project-image-container">
+                <img src="" alt="" class="project-image" id="projectImage">
+            </div>
+            
+            <div class="screenshots-gallery" id="screenshotsGallery" style="display: none;">
                 <h2 class="section-title">
-                    <i class='bx bx-code-alt'></i>
-                    Tech Stack
+                    <i class='bx bx-images'></i>
+                    Project Screenshots
                 </h2>
-                <div class="tech-stack" id="techStack">
-                    <!-- Tech stack items will be inserted here -->
+                <div class="screenshots-grid" id="screenshotsGrid">
+                    <!-- Screenshots will be inserted here dynamically -->
                 </div>
             </div>
             
-            <div class="project-section">
+            <div class="team-photos" id="teamPhotos" style="display: none;">
                 <h2 class="section-title">
-                    <i class='bx bx-list-check'></i>
-                    Key Features
+                    <i class='bx bx-group'></i>
+                    Team Photos
                 </h2>
-                <ul class="features-list" id="featuresList">
-                    <!-- Features will be inserted here -->
-                </ul>
+                <div class="team-photos-grid" id="teamPhotosGrid">
+                    <!-- Team photos will be inserted here dynamically -->
+                </div>
             </div>
             
-            <div class="project-section">
-                <h2 class="section-title">
-                    <i class='bx bx-cog'></i>
-                    Implementation Details
-                </h2>
-                <p id="implementationDetails">Implementation details go here.</p>
-            </div>
+            <div class="project-content">
+                <div class="project-section">
+                    <h2 class="section-title">
+                        <i class='bx bx-info-circle'></i>
+                        Overview
+                    </h2>
+                    <p id="projectOverview">Project overview text goes here.</p>
+                </div>
+                
+                <div class="project-section">
+                    <h2 class="section-title">
+                        <i class='bx bx-code-alt'></i>
+                        Tech Stack
+                    </h2>
+                    <div class="tech-stack" id="techStack">
+                        <!-- Tech stack items will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="project-section">
+                    <h2 class="section-title">
+                        <i class='bx bx-list-check'></i>
+                        Key Features
+                    </h2>
+                    <ul class="features-list" id="featuresList">
+                        <!-- Features will be inserted here -->
+                    </ul>
+                </div>
+                
+                <div class="project-section">
+                    <h2 class="section-title">
+                        <i class='bx bx-cog'></i>
+                        Implementation Details
+                    </h2>
+                    <p id="implementationDetails">Implementation details go here.</p>
+                </div>
 
+                
+            </div>
             
-        </div>
+            <!-- New Demo Section -->
+            <div class="demo-section" id="demoSection" style="display: none;">
+                <h2 class="section-title">
+                    <i class='bx bx-play-circle'></i>
+                    Project Demo
+                </h2>
+                <div class="video-container" id="videoContainer" style="display: none;">
+                    <!-- YouTube iframe -->
+                    <iframe 
+                        id="youtubeVideo"
+                        style="display: none;"
+                        title="Project Demo Video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                    <!-- Direct video player -->
+                    <video 
+                        id="directVideo" 
+                        style="display: none;"
+                        controls 
+                        preload="metadata"
+                        title="Project Demo Video">
+                        <source id="videoSource" src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <!-- Add AI Testing Video Container -->
+                <div class="video-container" id="aiTestingContainer" style="display: none;">
+                    <!-- Vimeo iframe -->
+                    <iframe 
+                        id="vimeoVideo"
+                        style="display: none;"
+                        title="AI Model Testing Video"
+                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="demo-links" id="demoLinks">
+                    <!-- Demo links will be inserted here dynamically -->
+                </div>
+            </div>
+            
+            <div class="project-links" id="projectLinks">
+                <!-- Project links will be inserted here -->
+            </div>
+        </main>
         
-        <!-- New Demo Section -->
-        <div class="demo-section" id="demoSection" style="display: none;">
-            <h2 class="section-title">
-                <i class='bx bx-play-circle'></i>
-                Project Demo
-            </h2>
-            <div class="video-container" id="videoContainer" style="display: none;">
-                <!-- YouTube iframe -->
-                <iframe 
-                    id="youtubeVideo"
-                    style="display: none;"
-                    title="Project Demo Video"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                </iframe>
-                <!-- Direct video player -->
-                <video 
-                    id="directVideo" 
-                    style="display: none;"
-                    controls 
-                    preload="metadata"
-                    title="Project Demo Video">
-                    <source id="videoSource" src="" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-            <!-- Add AI Testing Video Container -->
-            <div class="video-container" id="aiTestingContainer" style="display: none;">
-                <!-- Vimeo iframe -->
-                <iframe 
-                    id="vimeoVideo"
-                    style="display: none;"
-                    title="AI Model Testing Video"
-                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
-                    allowfullscreen>
-                </iframe>
-            </div>
-            <div class="demo-links" id="demoLinks">
-                <!-- Demo links will be inserted here dynamically -->
-            </div>
-        </div>
-        
-        <div class="project-links" id="projectLinks">
-            <!-- Project links will be inserted here -->
-        </div>
-    </main>
-    
-    <a href="index.html#work" class="back-button" title="Back to Projects">
-        <i class='bx bx-arrow-back'></i>
-    </a>
+        <a href="index.html#work" class="back-button" title="Back to Projects">
+            <i class='bx bx-arrow-back'></i>
+        </a>
 
-    <div class="screenshot-modal" id="screenshotModal" onclick="closeModal()">
-        <span class="modal-close">&times;</span>
-        <img class="modal-content" id="modalImage">
+        <div class="screenshot-modal" id="screenshotModal" onclick="closeModal()">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" id="modalImage">
+        </div>
     </div>
+
+    <!-- Add Particle.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Add ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <!-- Add GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Add main.js for initialization -->
+    <script src="assets/js/main.js"></script>
 
     <script>
         // Function to show loading state
