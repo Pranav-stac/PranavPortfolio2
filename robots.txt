@@ -20,18 +20,23 @@ Allow: /
 User-agent: Googlebot-Video
 Allow: /
 
+# Allow crawling of all content
+Allow: /*.html$
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.gif$
+Allow: /assets/
+
 # Allow all content
 Allow: /index.html
 Allow: /assets/
 Allow: /assets/img/
 Allow: /assets/css/
 Allow: /assets/js/
-Allow: /*.html$
 Allow: /*.pdf$
-Allow: /*.jpg$
-Allow: /*.jpeg$
-Allow: /*.png$
-Allow: /*.gif$
 Allow: /*.ico$
 Allow: /sitemap.xml
 Allow: /robots.txt

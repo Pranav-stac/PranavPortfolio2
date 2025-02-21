@@ -35,10 +35,12 @@
         <meta name="application-name" content="Pranav's Portfolio">
 
         <!-- Enhanced SEO Meta Tags -->
-        <title>Pranav Narkhede | AI & ML Engineer | Official Portfolio</title>
-        <meta name="description" content="Pranav Narkhede - ISRO-recognized AI/ML Engineer from Mumbai. Expert in Machine Learning, Computer Vision, and Cloud Solutions. View my projects and achievements.">
-        <meta name="keywords" content="Pranav Narkhede, Pranav Narkhede Portfolio, Pranav Narkhede AI, Pranav Narkhede Mumbai, Pranav Narkhede ISRO, Pranav Narkhede Projects, Pranav Narkhede Website, Pranav Narkhede Official, Pranav Narkhede Contact, Pranav Narkhede Engineer, Pranav Narkhede KJSIT">
-        
+        <title>Pranav Narkhede - AI & MLOps Engineer</title>
+        <meta name="title" content="Pranav Narkhede">
+        <meta name="description" content="Official portfolio of Pranav Narkhede, a skilled AI & MLOps Engineer specializing in Cloud Computing, Big Data, and innovative tech solutions. Explore my projects, achievements, and professional journey.">
+        <meta name="keywords" content="Pranav Narkhede, Pranav, AI Engineer, MLOps Engineer, Cloud Computing, Big Data, Tech Innovator, praanav.in">
+        <meta name="author" content="Pranav Narkhede">
+
         <!-- Technical SEO -->
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -764,6 +766,46 @@
         
         <!-- Add Three.js for 3D effects -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://praanav.in/">
+        <meta property="og:title" content="Pranav Narkhede - Full Stack Developer & Tech Innovator">
+        <meta property="og:description" content="Official portfolio of Pranav Narkhede, a skilled Full Stack Developer specializing in Flutter, Django, and innovative tech solutions.">
+        <meta property="og:image" content="https://praanav.in/assets/img/pranav-preview.jpg">
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:url" content="https://praanav.in/">
+        <meta property="twitter:title" content="Pranav Narkhede - Full Stack Developer & Tech Innovator">
+        <meta property="twitter:description" content="Official portfolio of Pranav Narkhede, a skilled Full Stack Developer specializing in Flutter, Django, and innovative tech solutions.">
+        <meta property="twitter:image" content="https://praanav.in/assets/img/pranav-preview.jpg">
+
+        <!-- Schema.org markup for Google -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Pranav Narkhede",
+            "givenName": "Pranav",
+            "familyName": "Narkhede",
+            "url": "https://praanav.in",
+            "image": "https://praanav.in/assets/img/pranav-profile.jpg",
+            "sameAs": [
+                "https://www.linkedin.com/in/pranav-narkhede-15905b327/",
+                "https://github.com/Pranav-stac"
+            ],
+            "jobTitle": "Full Stack Developer",
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Godavari Biorefineries Limited"
+            },
+            "alumniOf": {
+                "@type": "Organization",
+                "name": "KJ Somaiya Institute of Technology"
+            }
+        }
+        </script>
     </head>
     <body>
         <!-- Add particle container at the start of body -->
@@ -1344,7 +1386,16 @@
         };
         </script>
 
-     
+        <!-- Add before closing body tag -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+        <script>
+            VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+                max: 5,
+                speed: 400,
+                glare: true,
+                "max-glare": 0.2,
+            });
+        </script>
     </body>
 </html>
 
