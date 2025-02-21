@@ -83,80 +83,83 @@ function initializeParticles() {
         particlesJS('particles-js', {
             particles: {
                 number: {
-                    value: 80,
-                    density: { enable: true, value_area: 800 }
+                    value: 150,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
                 },
                 color: {
-                    value: ["#00ffff", "#2196F3", "#00e5ff"]
+                    value: '#00ffff'
                 },
                 shape: {
-                    type: "circle",
-                    stroke: { width: 0, color: "#000000" },
+                    type: 'circle'
                 },
                 opacity: {
-                    value: 0.5,
+                    value: 0.3,
                     random: true,
-                    animation: {
+                    anim: {
                         enable: true,
                         speed: 1,
-                        minimumValue: 0.1,
+                        opacity_min: 0.1,
                         sync: false
                     }
                 },
                 size: {
                     value: 3,
                     random: true,
-                    animation: {
+                    anim: {
                         enable: true,
                         speed: 2,
-                        minimumValue: 0.1,
+                        size_min: 0.1,
                         sync: false
                     }
                 },
                 line_linked: {
                     enable: true,
                     distance: 150,
-                    color: "#00ffff",
-                    opacity: 0.4,
-                    width: 1,
-                    shadow: { enable: true, color: "#00ffff", blur: 5 }
+                    color: '#00ffff',
+                    opacity: 0.2,
+                    width: 1
                 },
                 move: {
                     enable: true,
                     speed: 2,
-                    direction: "none",
-                    random: true,
+                    direction: 'none',
+                    random: false,
                     straight: false,
-                    outMode: "bounce",
-                    attract: { enable: true, rotateX: 600, rotateY: 1200 }
+                    out_mode: 'bounce',
+                    bounce: true,
+                    attract: {
+                        enable: true,
+                        rotateX: 600,
+                        rotateY: 600
+                    }
                 }
             },
             interactivity: {
-                detectsOn: "window",
+                detect_on: 'window',
                 events: {
                     onhover: {
                         enable: true,
-                        mode: ["grab", "bubble"]
+                        mode: 'grab'
                     },
                     onclick: {
                         enable: true,
-                        mode: "push"
+                        mode: 'push'
                     },
                     resize: true
                 },
                 modes: {
                     grab: {
                         distance: 200,
-                        lineLinked: { opacity: 0.8 }
+                        line_linked: {
+                            opacity: 0.4
+                        }
                     },
-                    bubble: {
-                        distance: 200,
-                        size: 6,
-                        duration: 0.3,
-                        opacity: 0.8,
-                        speed: 3
-                    },
-                    push: { particles_nb: 4 }
+                    push: {
+                        particles_nb: 4
+                    }
                 }
             },
             retina_detect: true
@@ -202,32 +205,6 @@ document.addEventListener('DOMContentLoaded', function() {
             sessionStorage.removeItem('lastScrollPos');
         }
     }
-
-    // Initialize intersection observer for sections
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.1 });
-
-    // Observe all sections
-    document.querySelectorAll('.section').forEach(section => {
-        observer.observe(section);
-    });
-
-    // Add hover effect to work items
-    document.querySelectorAll('.work__item').forEach(item => {
-        item.addEventListener('mousemove', (e) => {
-            const rect = item.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            item.style.setProperty('--mouse-x', `${x}px`);
-            item.style.setProperty('--mouse-y', `${y}px`);
-        });
-    });
 });
 
 /*==================== HANDLE RESIZE ====================*/
@@ -270,15 +247,4 @@ function toggleNavbar() {
         nav.classList.add('scrolled');
     }
 }
-
-// Add smooth parallax effect
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const parallaxElements = document.querySelectorAll('.parallax');
-    
-    parallaxElements.forEach(element => {
-        const speed = element.dataset.speed || 0.5;
-        element.style.transform = `translateY(${scrolled * speed}px)`;
-    });
-});
 
