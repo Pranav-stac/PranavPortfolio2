@@ -5,6 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!-- Favicon -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <link rel="stylesheet" href="https://65.2.38.144:5000/static/css/portfolio-chat-modal.css">
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.0/socket.io.js"></script>
+        <script src="https://65.2.38.144:5000/static/js/portfolio-chat-modal.js"></script>
+
+
         <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico">
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
@@ -1354,6 +1361,25 @@
 
         <!--===== MAIN JS =====-->
         <script src="assets/js/main.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                // Configure Socket.IO to connect to your deployed server
+                const socket = io('https://65.2.38.144:5000');
+                
+                // Initialize the chat modal with styling that matches your portfolio
+                const chatModal = new PortfolioChatModal({
+                    modalTitle: 'AI Assistant',
+                    avatarSize: 120,
+                    modalWidth: 400,
+                    modalHeight: 400,
+                    theme: {
+                        primaryColor: '#00ffff', // Matches your portfolio's cyan color
+                        secondaryColor: '#000',
+                        accentColor: '#00e5ff'
+                    }
+                });
+            });
+        </script>
 
         <script>
             function toggleNavbar() {
