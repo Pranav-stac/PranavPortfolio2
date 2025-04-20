@@ -713,24 +713,38 @@
                     Project Demo
                 </h2>
                 <div class="video-container" id="videoContainer" style="display: none;">
-                    <!-- YouTube iframe -->
+                    <!-- YouTube iframe with direct embed -->
                     <iframe 
                         id="youtubeVideo"
-                        style="display: none;"
+                        style="display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; border: none;"
                         title="Project Demo Video"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
                     </iframe>
+                    <!-- Direct YouTube embed as fallback -->
+                    <div id="directYoutubeEmbed" style="display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; border: none;">
+                        <!-- This will be populated with a direct embed if needed -->
+                    </div>
                     <!-- Direct video player -->
                     <video 
                         id="directVideo" 
-                        style="display: none;"
+                        style="display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; border: none;"
                         controls 
                         preload="metadata"
                         title="Project Demo Video">
                         <source id="videoSource" src="" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
+                    <!-- Video error message -->
+                    <div id="videoError" style="display: none; text-align: center; padding: 2rem; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--card-bg);">
+                        <i class='bx bx-error-circle' style="font-size: 3rem; color: var(--primary-color);"></i>
+                        <h3 style="margin: 1rem 0;">Video could not be loaded</h3>
+                        <p style="margin-bottom: 1rem;">The embedded video is not available. Please try the direct link below.</p>
+                        <a href="#" id="directVideoLink" class="demo-link" target="_blank">
+                            <i class='bx bx-youtube'></i> 
+                            Watch on YouTube
+                        </a>
+                    </div>
                 </div>
                 <!-- Add AI Testing Video Container -->
                 <div class="video-container" id="aiTestingContainer" style="display: none;">
@@ -830,6 +844,9 @@
 
         // Function to update page content
         function updateProjectPage(project) {
+            // Store current project for error handling
+            window.currentProject = project;
+            
             // Update meta tags
             document.title = `${project.name} | Pranav Narkhede Portfolio`;
             document.getElementById('project-description').content = project.description;
@@ -915,6 +932,8 @@
             const directVideo = document.getElementById('directVideo');
             const vimeoVideo = document.getElementById('vimeoVideo');
             const demoLinks = document.getElementById('demoLinks');
+            const videoError = document.getElementById('videoError');
+            const directVideoLink = document.getElementById('directVideoLink');
             
             // Clear previous demo links
             demoLinks.innerHTML = '';
@@ -922,7 +941,7 @@
             // Check if project has any demo content
             const hasVideo = project.videoUrl;
             const hasAiTestingVideo = project.aiTestingVideoUrl;
-            const isYoutubeVideo = hasVideo && project.videoUrl.includes('youtube.com');
+            const isYoutubeVideo = hasVideo && (project.videoUrl.includes('youtube.com') || project.videoUrl.includes('youtu.be'));
             const hasDemo = project.demoUrl;
             const hasGithub = project.githubUrl;
             
@@ -937,12 +956,41 @@
                         // Handle YouTube video
                         youtubeVideo.style.display = 'block';
                         directVideo.style.display = 'none';
-                        const videoId = project.videoUrl.split('v=')[1];
-                        youtubeVideo.src = `https://www.youtube.com/embed/${videoId}`;
+                        videoError.style.display = 'none';
+                        
+                        // Extract video ID from different YouTube URL formats
+                        let videoId;
+                        if (project.videoUrl.includes('v=')) {
+                            // Standard format: https://www.youtube.com/watch?v=VIDEO_ID
+                            videoId = project.videoUrl.split('v=')[1].split('&')[0];
+                        } else if (project.videoUrl.includes('youtu.be/')) {
+                            // Short format: https://youtu.be/VIDEO_ID
+                            videoId = project.videoUrl.split('youtu.be/')[1].split('?')[0];
+                        } else if (project.videoUrl.includes('youtube.com/embed/')) {
+                            // Embed format: https://www.youtube.com/embed/VIDEO_ID
+                            videoId = project.videoUrl.split('embed/')[1].split('?')[0];
+                        }
+                        
+                        if (videoId) {
+                            // Set up the iframe with the video ID
+                            youtubeVideo.src = `https://www.youtube.com/embed/${videoId}?rel=0&showinfo=0`;
+                            
+                            // Set up error handling
+                            youtubeVideo.onerror = function() {
+                                handleVideoError();
+                            };
+                            
+                            // Set up the direct link for the error message
+                            directVideoLink.href = project.videoUrl;
+                        } else {
+                            // Fallback if we can't extract the ID
+                            youtubeVideo.src = project.videoUrl;
+                        }
                     } else {
                         // Handle direct video file
                         youtubeVideo.style.display = 'none';
                         directVideo.style.display = 'block';
+                        videoError.style.display = 'none';
                         const videoSource = document.getElementById('videoSource');
                         videoSource.src = project.videoUrl;
                         directVideo.load(); // Reload video with new source
@@ -970,11 +1018,24 @@
                 
                 // Add video links if available
                 if (hasVideo) {
-                    demoLinks.innerHTML += `
+                    let videoLinkText = 'Watch on YouTube';
+                    let videoLinkIcon = 'bx-youtube';
+                    
+                    if (isYoutubeVideo) {
+                        // For YouTube videos, use the original URL
+                        demoLinks.innerHTML += `
                         <a href="${project.videoUrl}" class="demo-link" target="_blank">
-                            <i class='bx bx-${isYoutubeVideo ? 'youtube' : 'video'}'></i> 
-                            ${isYoutubeVideo ? 'Watch on YouTube' : 'Download Demo Video'}
+                            <i class='bx ${videoLinkIcon}'></i> 
+                            ${videoLinkText}
                         </a>`;
+                    } else {
+                        // For direct video files
+                        demoLinks.innerHTML += `
+                        <a href="${project.videoUrl}" class="demo-link" target="_blank">
+                            <i class='bx bx-video'></i> 
+                            Download Demo Video
+                        </a>`;
+                    }
                 }
 
                 if (hasAiTestingVideo) {
@@ -1073,6 +1134,66 @@
                 closeModal();
             }
         });
+
+        // Function to handle video loading errors
+        function handleVideoError() {
+            const videoContainer = document.getElementById('videoContainer');
+            const youtubeVideo = document.getElementById('youtubeVideo');
+            const directYoutubeEmbed = document.getElementById('directYoutubeEmbed');
+            const directVideo = document.getElementById('directVideo');
+            const videoError = document.getElementById('videoError');
+            const directVideoLink = document.getElementById('directVideoLink');
+            
+            // Hide video players
+            youtubeVideo.style.display = 'none';
+            directVideo.style.display = 'none';
+            
+            // Try direct embed as fallback
+            if (window.currentProject && window.currentProject.videoUrl) {
+                const videoUrl = window.currentProject.videoUrl;
+                
+                // Check if it's a YouTube URL
+                if (videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be')) {
+                    // Extract video ID
+                    let videoId;
+                    if (videoUrl.includes('v=')) {
+                        videoId = videoUrl.split('v=')[1].split('&')[0];
+                    } else if (videoUrl.includes('youtu.be/')) {
+                        videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+                    } else if (videoUrl.includes('youtube.com/embed/')) {
+                        videoId = videoUrl.split('embed/')[1].split('?')[0];
+                    }
+                    
+                    if (videoId) {
+                        // Try direct embed
+                        directYoutubeEmbed.style.display = 'block';
+                        directYoutubeEmbed.innerHTML = `
+                            <iframe 
+                                width="100%" 
+                                height="100%" 
+                                src="https://www.youtube.com/embed/${videoId}?rel=0&showinfo=0" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        `;
+                        
+                        // Set up the direct link for the error message
+                        directVideoLink.href = videoUrl;
+                        return;
+                    }
+                }
+            }
+            
+            // If direct embed fails or not a YouTube video, show error message
+            directYoutubeEmbed.style.display = 'none';
+            videoError.style.display = 'block';
+            
+            // Set direct link
+            if (window.currentProject && window.currentProject.videoUrl) {
+                directVideoLink.href = window.currentProject.videoUrl;
+            }
+        }
 
         // Load project data when page loads
         document.addEventListener('DOMContentLoaded', loadProjectData);
