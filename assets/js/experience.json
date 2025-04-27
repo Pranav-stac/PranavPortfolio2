@@ -141,5 +141,25 @@
             "MLOps",
             "AI Development"
         ]
+    },
+    "ilegaladvice": {
+        "company": "iLegalAdvice",
+        "role": "AI Intern",
+        "duration": "",
+        "location": "",
+        "logo": "https://ilegaladvice.com/images/logo.png",
+        "responsibilities": [
+            "Led the development of RAG-based legal chatbots, processing data from 1,000+ case laws to generate accurate legal insights",
+            "Built AI-powered tools for content summarization and legal document classification, improving research speed by 60%",
+            "Deployed scalable cloud-based solutions using AWS RDS and EasyPanel, ensuring 99.9% uptime for legal AI tools"
+        ],
+        "skills": [
+            "Retrieval Augmented Generation (RAG)",
+            "AI Chatbots",
+            "AWS RDS",
+            "EasyPanel",
+            "Legal Document Classification",
+            "Content Summarization"
+        ]
     }
 } 
