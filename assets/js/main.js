@@ -248,3 +248,16 @@ function toggleNavbar() {
     }
 }
 
+/* SCROLL SKILLS */
+sr.reveal('.skills__subtitle',{});
+sr.reveal('.skills__text',{});
+sr.reveal('.skills__data',{interval: 200}); 
+sr.reveal('.skills__img',{delay: 600});
+
+/* SCROLL LIVE PROJECTS */
+sr.reveal('.live-projects .section-title', {});
+sr.reveal('.live-projects .section-description', {delay: 200});
+sr.reveal('.live-project__card', {interval: 150});
+
+/* SCROLL WORK */
+
