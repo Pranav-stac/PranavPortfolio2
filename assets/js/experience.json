@@ -19,6 +19,69 @@
             "Firebase"
         ]
     },
+    "whizmedia": {
+        "company": "WhizMedia",
+        "role": "Project Lead",
+        "duration": "2025 · 6 mos",
+        "location": "Mumbai, Maharashtra, India",
+        "logo": "https://whizmedia.in/assets/logo-C7RDZ6Ju.png",
+        "responsibilities": [
+            "Led development team to create comprehensive social media management suite",
+            "Managed project timelines and assigned tasks to development team members",
+            "Oversaw deployment strategies and managed production releases",
+            "Implemented automated content scheduling and analytics dashboard",
+            "Established agile development processes and sprint planning methodologies",
+            "Managed client communication and gathered requirements for feature development"
+        ],
+        "skills": [
+            "Team Leadership",
+            "Project Management",
+            "Social Media Management",
+            "Agile Development",
+            "React.js",
+            "Node.js",
+            "Firestore",
+            "AWS",
+            "DevOps"
+        ]
+    },
+    "opmcorporation": {
+        "company": "OPM Corporation",
+        "role": "Project Manager & Full Stack Developer",
+        "duration": "2023 - 2024 · 8 mos",
+        "location": "Mumbai, Maharashtra, India",
+        "logo": "https://www.opmcorporation.com/Home/NavLogo.png",
+        "responsibilities": [
+            "Managed multiple client projects simultaneously with end-to-end delivery responsibility",
+            "Handled complete backend and mobile app development for enterprise clients",
+            "Implemented comprehensive DevOps solutions on Azure and AWS cloud platforms",
+            "Established CI/CD pipelines using Jenkins for automated deployment and testing",
+            "Managed client communication and requirements gathering",
+            "Coordinated with cross-functional teams using Jira for project tracking and management",
+            "Designed and implemented scalable database solutions using MySQL and cloud databases",
+            "Led technical architecture decisions and code review processes"
+        ],
+        "skills": [
+            "React Native",
+            "Flutter",
+            "Django",
+            "Node.js",
+            "Azure",
+            "AWS",
+            "MySQL",
+            "Jenkins",
+            "Jira",
+            "DevOps",
+            "Project Management",
+            "Client Management"
+        ],
+        "certificates": [
+            {
+                "name": "Project Management Certificate",
+                "url": "#"
+            }
+        ]
+    },
     "gbl": {
         "company": "Godavari Biorefineries Limited",
         "role": "App Developer and Data Analyst",
