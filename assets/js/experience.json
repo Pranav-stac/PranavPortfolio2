@@ -109,34 +109,6 @@
             }
         ]
     },
-    "tsecond": {
-        "company": "TSecond",
-        "role": "Full Stack Developer",
-        "duration": "Nov 2022 - Sep 2024 · 1 yr 11 mos",
-        "location": "Mumbai, Maharashtra, India · On-site",
-        "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQGCwiXO7rf5Eg/company-logo_200_200/company-logo_200_200/0/1641818266048/tsecond_india_logo?e=1746057600&v=beta&t=z8HVsaFOa8Z4gmjIRO_mSgHc4rrIsxg6Az26L9fRmbA",
-        "responsibilities": [
-            "Developed quick commerce application using Flutter and Node.js backend",
-            "Integrated AWS services for cloud infrastructure and deployment",
-            "Implemented MongoDB database and Razorpay payment integration",
-            "Built real-time order tracking and management system",
-            "Worked with various tools including AWS, MongoDB, and payment gateways"
-        ],
-        "skills": [
-            "Flutter",
-            "Node.js",
-            "AWS",
-            "MongoDB",
-            "Razorpay Integration",
-            "Full Stack Development"
-        ],
-        "certificates": [
-            {
-                "name": "TSecond Full Stack Developer Certificate",
-                "url": "#"
-            }
-        ]
-    },
     "newleap": {
         "company": "New Leap Labs",
         "role": "IoT Intern",
