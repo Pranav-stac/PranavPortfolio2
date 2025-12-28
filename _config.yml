@@ -1,0 +1,12 @@
+# GitHub Pages Configuration
+# Include .well-known directory for App Links (Android & iOS)
+include:
+  - .well-known
+
+# Optional: Set Jekyll theme if needed
+# theme: minima
+
+# Optional: Exclude files from processing
+# exclude:
+#   - README.md
+
