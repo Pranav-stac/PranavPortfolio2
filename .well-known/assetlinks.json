@@ -1,0 +1,12 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.team_vision.audio_library",
+    "sha256_cert_fingerprints": [
+      "65:47:A9:67:58:CF:70:A1:6B:2A:16:DE:69:D7:6F:6E:22:0A:5C:1D:C3:92:90:57:32:C1:42:AE:05:38:6B:27",
+      "5E:72:B9:2C:40:82:82:F2:9A:F1:AC:06:1F:1E:1A:F4:B6:3F:17:9F:99:95:A1:E9:6A:80:00:30:38:0E:68:8A"
+    ]
+  }
+}]
+
