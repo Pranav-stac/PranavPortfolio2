@@ -21,7 +21,11 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.pranav-stac\.xyz [NC]
 RewriteRule ^(.*)$ https://praanav.in/$1 [L,R=301]
 
-# App Links - Set correct Content-Type headers for .well-known directory
+# App Links - Redirect .well-known requests to root files
+RewriteRule ^\.well-known/assetlinks\.json$ /assetlinks.json [L]
+RewriteRule ^\.well-known/apple-app-site-association$ /apple-app-site-association [L]
+
+# App Links - Set correct Content-Type headers
 <IfModule mod_headers.c>
     <FilesMatch "assetlinks\.json$">
         Header set Content-Type "application/json"
