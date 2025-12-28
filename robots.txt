@@ -45,5 +45,10 @@ Allow: /robots.txt
 Allow: /Pranav-Resume.pdf
 Allow: /PranavNarkhede-Resume.pdf
 
+# Allow .well-known directory for App Links
+Allow: /.well-known/
+Allow: /.well-known/assetlinks.json
+Allow: /.well-known/apple-app-site-association
+
 # Remove crawl delay for faster indexing
 # Crawl-delay: 10 
