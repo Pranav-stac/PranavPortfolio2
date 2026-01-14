@@ -3,6 +3,72 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Pulsetrack Analytics -->
+<script>
+(function() {
+  var tid = "TRK-1FAB95493DB9";
+  var endpoint = "https://29aaa229-c46a-43e9-9c9b-b753fb195e07.lovableproject.com/api/track";
+  
+  var sid = sessionStorage.getItem('pt_sid') || 
+    'sess_' + Math.random().toString(36).substr(2, 9);
+  sessionStorage.setItem('pt_sid', sid);
+  
+  function send(type, data) {
+    var payload = {
+      tracking_id: tid,
+      session_id: sid,
+      type: type,
+      page_url: location.href,
+      referrer: document.referrer,
+      user_agent: navigator.userAgent,
+      timestamp: new Date().toISOString(),
+      ...data
+    };
+    
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(endpoint, JSON.stringify(payload));
+    } else {
+      fetch(endpoint, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        keepalive: true
+      });
+    }
+  }
+  
+  // Track page view
+  send('pageview', {});
+  
+  // Track clicks
+  document.addEventListener('click', function(e) {
+    var el = e.target;
+    send('event', {
+      event_name: 'click',
+      element_id: el.id || null,
+      element_class: el.className || null,
+      element_text: el.textContent?.slice(0, 100) || null,
+      x_position: e.clientX,
+      y_position: e.clientY
+    });
+  });
+  
+  // Track navigation
+  var pushState = history.pushState;
+  history.pushState = function() {
+    pushState.apply(history, arguments);
+    send('pageview', {});
+  };
+  
+  window.addEventListener('popstate', function() {
+    send('pageview', {});
+  });
+  
+  // Custom event tracking
+  window.pulsetrack = function(name, data) {
+    send('event', { event_name: name, event_data: data || {} });
+  };
+})();
+</script>
 
         <!-- Favicon -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -2315,6 +2381,7 @@
             }
         };
         </script>
+            
 
      
     </body>
