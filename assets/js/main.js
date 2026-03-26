@@ -28,36 +28,51 @@ navLink.forEach(n => n.addEventListener('click', linkAction))
 /*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
 const sections = document.querySelectorAll('section[id]')
 
-function scrollActive(){
-    const scrollY = window.pageYOffset
-
-    sections.forEach(current =>{
-        const sectionHeight = current.offsetHeight,
-              sectionTop = current.offsetTop - 58,
-              sectionId = current.getAttribute('id'),
-              sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
-        
-        if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
-            sectionsClass?.classList.add('active-link')
-        }else{
-            sectionsClass?.classList.remove('active-link')
-        }                                                    
-    })
+function getHeaderOffset() {
+    const nav = document.querySelector('.nav');
+    return nav ? nav.offsetHeight : 48;
 }
-window.addEventListener('scroll', scrollActive)
+
+function scrollActive(){
+    const scrollY = window.pageYOffset;
+    const headerOffset = getHeaderOffset();
+    let currentId = '';
+
+    for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i];
+        const sectionTop = section.getBoundingClientRect().top + window.pageYOffset;
+        if (scrollY + headerOffset >= sectionTop) {
+            currentId = section.getAttribute('id');
+            break;
+        }
+    }
+
+    document.querySelectorAll('.nav__menu .nav__link').forEach(link => {
+        link.classList.remove('active-link');
+    });
+    if (currentId) {
+        document.querySelector('.nav__menu a[href="#' + currentId + '"]')?.classList.add('active-link');
+    }
+}
+window.addEventListener('scroll', scrollActive);
+window.addEventListener('load', scrollActive);
+scrollActive();
 
 /*==================== SMOOTH SCROLL ====================*/
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offsetTop = target.offsetTop - 70; // Adjust for header height
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
-        }
+        const headerOffset = getHeaderOffset();
+        const targetTop = target.getBoundingClientRect().top + window.pageYOffset;
+        const scrollToY = Math.max(0, targetTop - headerOffset);
+        window.scrollTo({
+            top: scrollToY,
+            behavior: 'smooth'
+        });
     });
 });
 

@@ -32,12 +32,12 @@ Write-Host ""
 Write-Host "4. Validating JSON content:" -ForegroundColor Yellow
 try {
     $jsonContent = Invoke-RestMethod -Uri "https://praanav.in/.well-known/assetlinks.json"
-    Write-Host "✓ JSON is valid!" -ForegroundColor Green
+    Write-Host "[OK] JSON is valid!" -ForegroundColor Green
     $jsonContent | ConvertTo-Json -Depth 10
 } catch {
-    Write-Host "✗ JSON validation failed: $_" -ForegroundColor Red
+    Write-Host "[ERROR] JSON validation failed: $_" -ForegroundColor Red
 }
 Write-Host ""
 
-Write-Host "Done! Check that Content-Type is 'application/json'" -ForegroundColor Cyan
+Write-Host "Done! Check that Content-Type is application/json" -ForegroundColor Cyan
 

@@ -48,6 +48,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Align hash / anchor targets below the fixed nav */
+  scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -578,6 +580,39 @@ img {
   gap: 0.5rem;
 }
 
+/* Small corner hint — opens detail page */
+.card-cta {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: rgba(0, 255, 255, 0.95);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-cta i {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.work__item:hover .card-cta,
+.experience__item:hover .card-cta,
+.achievements__item:hover .card-cta {
+  border-color: rgba(0, 255, 255, 0.55);
+  background: rgba(0, 40, 50, 0.65);
+  box-shadow: 0 0 14px rgba(0, 255, 255, 0.2);
+}
+
 /* Add smooth scrolling behavior */
 .work__scroll {
   scroll-behavior: smooth;
@@ -994,6 +1029,11 @@ strong {
     }
 }
 
+/* Research: center the card row when it fits the viewport */
+.research .experience__scroll {
+    justify-content: safe center;
+}
+
 .experience__item {
     min-width: 280px;
     max-width: 300px;
@@ -1065,6 +1105,8 @@ strong {
     border-radius: 20px;
     padding: 2rem;
     transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
 }
 
 .achievements__item:hover {
