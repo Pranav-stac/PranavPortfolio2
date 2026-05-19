@@ -2974,15 +2974,17 @@ h1, h2, h3, p, li, .nav__link {
 }
 
 /* Hero: body already offsets fixed header */
-.home.hero {
-    padding-top: 1.25rem;
+@media screen and (min-width: 768px) {
+    .home.hero {
+        padding-top: 1.25rem;
+    }
 }
 
 /* ===== MOBILE RESPONSIVE ===== */
 @media screen and (max-width: 767px) {
     :root {
         --site-gutter: 1.25rem;
-        --header-height: 3.25rem;
+        --header-height: 3rem;
     }
 
     html {
@@ -3036,16 +3038,15 @@ h1, h2, h3, p, li, .nav__link {
         flex: none;
     }
 
-    /* —— Hero fills viewport so What I Build stays below the fold —— */
+    /* —— Hero: natural height (no empty gap at bottom) —— */
     .home.hero,
     .home.hero.bd-grid {
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        min-height: calc(100svh - var(--header-height));
-        min-height: calc(100dvh - var(--header-height));
-        padding-top: 0.75rem;
-        padding-bottom: 1.5rem;
+        justify-content: flex-start;
+        min-height: auto;
+        padding-top: 0.85rem;
+        padding-bottom: 1.75rem;
         align-items: stretch;
         box-sizing: border-box;
     }
@@ -3054,9 +3055,9 @@ h1, h2, h3, p, li, .nav__link {
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        justify-content: center;
-        flex: 1;
-        gap: 1.25rem;
+        justify-content: flex-start;
+        flex: 0 1 auto;
+        gap: 1rem;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
@@ -3068,7 +3069,8 @@ h1, h2, h3, p, li, .nav__link {
         z-index: 2;
         display: flex;
         justify-content: center;
-        padding: 0.5rem 0 0;
+        padding: 0;
+        margin: 0 0 0.15rem;
     }
 
     .hero__photo {
@@ -3125,7 +3127,7 @@ h1, h2, h3, p, li, .nav__link {
         flex-direction: column;
         width: 100%;
         gap: 0.6rem;
-        margin-bottom: 1rem;
+        margin-bottom: 0.75rem;
     }
 
     .hero__btn {
@@ -3140,6 +3142,7 @@ h1, h2, h3, p, li, .nav__link {
         flex-direction: column;
         align-items: center;
         gap: 0.4rem;
+        margin-bottom: 0;
         font-size: 0.85rem;
         line-height: 1.4;
     }
