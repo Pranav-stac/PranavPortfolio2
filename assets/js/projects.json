@@ -1,10 +1,124 @@
 {
+    "visionai": {
+        "name": "Vision AI",
+        "tagline": "One stop solution for social disabilities",
+        "image": "assets/img/visionai/lgoo.jpg",
+        "posterImage": "assets/img/visionai/poster.png",
+        "description": "Accessibility super-app — scene understanding, real-time transcription, voice generation, mental health support, learning tools, and community.",
+        "overview": "Vision AI helps people with visual, hearing, and learning disabilities interact with the world independently. Point the camera for spoken scene answers, follow live conversations as text, type messages that speak aloud, access empathetic mental health support, use dyslexia-friendly learning resources, and join supportive communities.",
+        "techStack": [
+            "Flutter",
+            "AI / Computer Vision",
+            "Speech-to-Text",
+            "Text-to-Speech",
+            "LLMs",
+            "Firebase",
+            "REST APIs"
+        ],
+        "features": [
+            "Scene description — point camera, ask questions, get instant spoken answers",
+            "Real-time transcription of conversations",
+            "Voice generation — type a message, app speaks it aloud",
+            "Mental health assistant with empathetic voice support",
+            "Learning resources for dyslexia and accessible education",
+            "Community spaces for visual and hearing impairment support"
+        ],
+        "implementation": "Mobile-first Flutter app with on-device and cloud AI pipelines for vision, speech, and conversational features. Designed for low-latency accessibility workflows and clear, voice-first UX.",
+        "videoUrl": "https://www.youtube.com/watch?v=UaTozD8P2EE"
+    },
+    "myfojo": {
+        "name": "MyFojo",
+        "tagline": "Food delivery & WhatsApp ordering at scale",
+        "image": "assets/img/Companies/MyFojo.png",
+        "description": "Production food delivery platform and WhatsApp-based ordering SaaS — 600+ restaurants, App Store & Play Store, Azure CI/CD.",
+        "overview": "End-to-end food delivery product: consumer app, restaurant tooling, WhatsApp ordering SaaS, and cloud backend. Built with React Native, Django, and Node.js on MySQL, deployed to App Store and Play Store with Azure pipelines for CI/CD.",
+        "techStack": [
+            "React Native",
+            "Django",
+            "Node.js",
+            "MySQL",
+            "Azure",
+            "CI/CD",
+            "WhatsApp APIs",
+            "POS Integration"
+        ],
+        "features": [
+            "Food delivery app live on App Store and Google Play",
+            "WhatsApp-based food ordering SaaS for restaurants",
+            "600+ restaurants on the platform with daily order flow",
+            "POS integrations (PetPooja, MeNew) for menu and kitchen sync",
+            "Azure cloud hosting with full CI/CD ownership",
+            "Real-time ops for riders, restaurants, and central teams"
+        ],
+        "implementation": "Microservices across Django and Node.js with React Native clients. Azure DevOps for build and release, MySQL for transactional data, and production monitoring for high-traffic order flows.",
+        "screenshots": [
+            "assets/img/Companies/MyFojoAPP.png",
+            "assets/img/Companies/MyFOjoQR.png"
+        ]
+    },
+    "steps": {
+        "name": "S.T.E.P.S",
+        "tagline": "AI geofencing for Godavari Biorefineries",
+        "image": "assets/img/Companies/steps.png",
+        "description": "AI-powered plot digitization and geofencing — 50,000+ plots, hundreds of supervisors in the field.",
+        "overview": "Mobile and backend system for Godavari Biorefineries to map agricultural plots with AI-assisted geofencing. Supervisors capture boundaries in the field; data syncs to factory and research systems for planning and operations.",
+        "techStack": [
+            "Flutter",
+            "Django",
+            "MySQL",
+            "QGIS",
+            "Google Maps API",
+            "AI / Computer Vision",
+            "AWS"
+        ],
+        "features": [
+            "GPS geofencing with precise plot boundaries",
+            "50,000+ plots digitized nationally",
+            "Supervisor mobile apps for daily field use",
+            "AI-assisted plot detection reducing manual entry",
+            "Factory and research system integration",
+            "Reporting for operations and research teams"
+        ],
+        "implementation": "Flutter field apps with Django APIs, mapping pipelines, and cloud deployment. Tight integration with QGIS and operational dashboards used by GBL teams.",
+        "screenshots": [
+            "assets/img/Companies/steps.png"
+        ]
+    },
+    "teamvision": {
+        "name": "Team Vision Audio Library",
+        "tagline": "Audiobooks for blind and visually impaired users",
+        "image": "assets/img/Companies/teamvision.png",
+        "description": "Accessible audio library — 600+ users, 50+ institutions, 100+ volunteers.",
+        "overview": "Production audiobook platform for blind users: mobile apps, web access, volunteer uploads, and a content pipeline serving 400+ titles. Used by 600+ listeners across institutions with volunteer support.",
+        "techStack": [
+            "Flutter",
+            "Firebase",
+            "Firestore",
+            "Web",
+            "Java",
+            "Google Drive API"
+        ],
+        "features": [
+            "600+ blind users on the platform",
+            "50+ partner institutions",
+            "100+ volunteers supporting content and outreach",
+            "400+ audiobooks with ingestion and playback",
+            "iOS, Android, and web clients",
+            "Accessible UI and offline-friendly listening"
+        ],
+        "implementation": "Flutter clients with Firebase auth, Firestore, and cloud storage. Volunteer tooling for uploads and moderation; Play Store releases and production support.",
+        "screenshots": [
+            "assets/img/Companies/teamvision.png"
+        ],
+        "demoUrl": "https://play.google.com/store/apps/details?id=com.team_vision.audio_library",
+        "githubUrl": "https://github.com/Pranav-stac/Team-Vision"
+    },
     "paletos": {
-        "name": "Paletos Restaurant",
-        "tagline": "MLOps Pipeline for Restaurant Network",
+        "name": "Paletos Restaurant Pay",
+        "tagline": "MLOps pipeline for restaurant sales intelligence",
         "image": "assets/img/paletos.png",
-        "description": "Advanced MLOps pipeline for restaurant network processing over 2 million rows of sales data with real-time prediction capabilities and automated data cleaning.",
-        "overview": "Paleto's Restaurant MLOps Pipeline is designed to streamline data processing, analysis, and prediction for a network of independently operated restaurants. This pipeline automates data cleaning, integrates data from various sources, and provides restaurant owners with valuable sales insights, predictions, and anomaly detection.",
+        "description": "MLOps pipeline processing 2M+ sales rows with forecasting, anomaly detection, and owner dashboards.",
+        "overview": "Paletos Restaurant Pay streamlines data from independently operated restaurants: automated cleaning, sales prediction with ARIMA and Random Forest, inventory insights, and interactive analytics for owners.",
         "techStack": [
             "Python",
             "MLOps",
@@ -17,346 +131,15 @@
             "AWS"
         ],
         "features": [
-            "Real-time sales prediction using ARIMA model",
-            "Processing of 2M+ rows of sales data",
-            "Live data feedback integration",
+            "Real-time sales prediction (ARIMA)",
+            "2M+ rows of sales data processed",
             "Automated model retraining pipeline",
-            "Interactive dashboard for sales analytics",
+            "Interactive sales analytics dashboard",
             "Inventory optimization recommendations",
-            "Custom reporting system"
+            "Custom reporting for restaurant owners"
         ],
-        "implementation": "The system utilizes a Flask backend for data processing and Django for API handling. The frontend is built with HTML, CSS, and JavaScript, providing a user-friendly interface for restaurant owners. The ARIMA model is used for sales forecasting, with automated model retraining based on new data. The backend is deployed using Ngrok for secure tunneling, while the frontend is hosted on Netlify for optimal performance.",
+        "implementation": "Flask/Django services for data and APIs, React dashboard for owners, containerized ML jobs on AWS with automated retraining as new sales data arrives.",
         "demoUrl": "https://paletos-bay.netlify.app/",
         "videoUrl": "https://www.youtube.com/watch?v=MZezj2Pkgl4"
-    },
-    "fontfusion": {
-        "name": "FontFusion",
-        "tagline": "AI-Powered Font Generation & Style Transfer Platform",
-        "image": "assets/img/fontfusion.png",
-        "description": "Revolutionary typography platform using VAEs and GANs to create personalized fonts, custom handwriting fonts, and merge existing fonts with AI-powered style transfer.",
-        "overview": "FontFusion revolutionizes typography by leveraging advanced generative AI technologies (VAEs and GANs) to create unique and personalized fonts. The platform allows users to merge existing fonts, create custom handwriting fonts, and explore a vast library of AI-generated typefaces. Using Variational Autoencoders (VAEs), we manipulate and form new latent spaces to merge fonts, while GANs generate precise alphabets for new font styles.",
-        "techStack": [
-            "Generative AI",
-            "VAE",
-            "GAN",
-            "Flutter",
-            "Django",
-            "PyTorch",
-            "TensorFlow",
-            "Google Cloud",
-            "REST APIs"
-        ],
-        "features": [
-            "Personalized Font Merging with VAE-powered Style Transfer",
-            "Custom Handwriting Font Creation (A-Z)",
-            "Fontastic Fonts Library for Creative Typography",
-            "Google Docs Alternative with Enhanced Font Features",
-            "TTF and LaTeX Format Export Options",
-            "Real-time Font Preview and Editing",
-            "Cloud-based Font Storage and Sharing",
-            "Cross-platform Support via Flutter"
-        ],
-        "implementation": "The application leverages advanced AI models: VAEs for manipulating font latent spaces and merging styles, and GANs for generating precise alphabets. The backend is built with Django, providing robust API endpoints for font processing and storage. The frontend is developed using Flutter for a seamless cross-platform experience. The system includes cloud storage for fonts, real-time preview capabilities, and supports multiple export formats including TTF and LaTeX.",
-        "screenshots": [
-            "https://i.ibb.co/CpcdNSC/1720252008627.jpg",
-            "https://i.ibb.co/NT7g5zn/1720252008687.jpg",
-            "https://i.ibb.co/0tjvmCM/1720252008693.jpg",
-            "https://i.ibb.co/cgTw8X2/1720252008699.jpg"
-        ],
-        "teamPhotos": [
-            "https://i.ibb.co/8DHmjRW/1720252023500.gif",
-            "https://i.ibb.co/C06TjVh/1720252024367.gif"
-        ]
-    },
-    "neerja": {
-        "name": "Neerja",
-        "tagline": "Women Safety Detection, Prevention & Support System",
-        "image": "assets/img/Neerja.png",
-        "description": "AI-powered women safety system that combines real-time violence detection, emergency response, and support services through a comprehensive platform including mobile app, admin dashboard, and ML-powered monitoring.",
-        "overview": "Neerja is a groundbreaking women safety system that leverages AI/ML models (MobileNet & Bi-directional LSTM) to detect violent activities in real-time through CCTV footage. The system comprises three main components: an AI-powered detection system trained on 1000+ videos, a Django-based admin dashboard for monitoring and support, and a mobile app with emergency features including SOS and safe navigation.",
-        "techStack": [
-            "MobileNet",
-            "Bi-directional LSTM",
-            "Django",
-            "Flutter",
-            "Google Maps API",
-            "OpenCV",
-            "TensorFlow",
-            "SQLite",
-            "Real-time Processing"
-        ],
-        "features": [
-            "Real-time violence detection using MobileNet & Bi-LSTM models",
-            "Trained on 1000+ annotated violent/non-violent videos",
-            "Live CCTV footage analysis with instant alerts",
-            "Comprehensive admin dashboard for monitoring",
-            "Mobile app with SOS button and location tracking",
-            "Google Maps integration for safety zone navigation",
-            "Support resources and trafficking prevention information",
-            "Real-time geolocation sharing in emergencies",
-            "Contact sharing and emergency contact management"
-        ],
-        "implementation": "The system utilizes MobileNet and Bi-directional LSTM models for real-time video analysis, implemented using TensorFlow and OpenCV. The Django backend powers the admin dashboard and handles alert management, while the Flutter-based mobile app provides emergency features and Google Maps integration. The entire system is designed for real-time operation with minimal latency for emergency situations.",
-        "screenshots": [
-            "https://raw.githubusercontent.com/Pranav-stac/Neerja-Women-Safety-System/main/media/1729090773885.jpg",
-            "https://raw.githubusercontent.com/Pranav-stac/Neerja-Women-Safety-System/main/media/1729090773804.jpg"
-        ],
-        "videoUrl": "https://github.com/Pranav-stac/Neerja-Women-Safety-System/raw/main/media/Neerja%20Demo.mp4",
-        "aiTestingVideoUrl": "https://player.vimeo.com/video/1020230614",
-        "githubUrl": "https://github.com/Pranav-stac/Neerja-Women-Safety-System"
-    },
-    "steps": {
-        "name": "S.T.E.P.S",
-        "tagline": "Smart Agricultural Plot Management System",
-        "image": "assets/img/steps.jpeg",
-        "description": "Discover S.T.E.P.S., the innovative app developed by Somaiya for the GBL Group, designed to revolutionize agriculture with cutting-edge geofencing technology.",
-        "overview": "S.T.E.P.S. leverages advanced GPS technology to create virtual boundaries around your plots, enabling farmers to manage resources with unmatched precision. Whether you're monitoring crop health, managing irrigation, or optimizing resource use, S.T.E.P.S. provides the tools you need to enhance farm efficiency and productivity.",
-        "techStack": [
-            "Flutter",
-            "Django",
-            "MySQL",
-            "Google Maps API",
-            "Geofencing",
-            "REST APIs",
-            "AWS",
-            "GPS Technology",
-            "Real-time Tracking"
-        ],
-        "features": [
-            "📍 Advanced GPS-based geofencing for precise plot boundaries",
-            "🌱 Real-time crop health monitoring and alerts",
-            "💧 Smart irrigation management system",
-            "📊 Resource optimization and tracking",
-            "🗺️ Multi-plot management with interactive maps",
-            "📱 Mobile-first design for field usage",
-            "🔄 Real-time synchronization across devices",
-            "📈 Comprehensive reporting and analytics",
-            "👥 Multi-user access control"
-        ],
-        "implementation": "Built using Flutter for cross-platform mobile support and Django for robust backend services. Integrates Google Maps API for precise geofencing and location tracking. Uses MySQL for efficient data management and AWS for scalable cloud hosting. The app features real-time synchronization and offline capabilities for reliable field usage.",
-        "demoUrl": "https://play.google.com/store/apps/details?id=com.somaiya.steps",
-        "playStoreUrl": "https://play.google.com/store/apps/details?id=com.somaiya.steps",
-        "screenshots": [
-            "assets/img/STEPS.png"
-        ]
-    },
-    "trackfit": {
-        "name": "TrackFit",
-        "tagline": "Your Personal Fitness & Diet Companion",
-        "image": "https://i.postimg.cc/C5g1HLPr/e1712173-b023-4dac-8573-0895dd78a184.webp",
-        "description": "Innovative fitness and diet recommendation app that combines AR technology, AI-driven recommendations, and real-time tracking to create a comprehensive health companion.",
-        "overview": "TrackFit revolutionizes personal fitness by combining AR technology with AI-powered recommendations. The app features personalized diet plans generated by GAN models, AR-enhanced exercise guidance with real-time posture correction, voice-controlled fitness bot, and seamless Google Fit integration for comprehensive health tracking.",
-        "techStack": [
-            "Flutter",
-            "React.js",
-            "Django",
-            "AR Core",
-            "OpenCV",
-            "TensorFlow",
-            "GAN",
-            "Firebase",
-            "Google Fit API",
-            "Voice Recognition"
-        ],
-        "features": [
-            "🥗 AI-Powered Weekly Diet Plans using GAN Models",
-            "🍳 Personalized Recipe Suggestions & Calorie Tracking",
-            "🏃 AR-Enhanced Exercise Guidance with 3D Models",
-            "📐 Real-time Posture Correction using OpenCV",
-            "🤖 Voice-Controlled Fitness Bot for Hands-free Guidance",
-            "📊 Google Fit Integration for Health Tracking",
-            "📈 Interactive Progress Visualization",
-            "🗣️ Real-time Voice Updates and Reminders",
-            "💪 3D Exercise Models in AR Space"
-        ],
-        "implementation": "The application leverages Flutter for the mobile interface and React.js for the web dashboard. AR Core powers the 3D exercise models and real-time posture tracking, while OpenCV and TensorFlow handle posture correction. GAN models generate personalized meal plans, and the voice bot uses advanced voice recognition for hands-free control. Google Fit API integration provides comprehensive health data tracking.",
-        "screenshots": [
-            "https://i.ibb.co/4d6385T/1731005882429.jpg",
-            "https://i.ibb.co/7NxmmHQ/1731005882463.jpg",
-            "https://i.ibb.co/jZ5HgJQ/1731005883121.jpg",
-            "https://i.ibb.co/4jwh4nP/1731005883311.jpg"
-        ],
-        "teamPhotos": [
-            "https://i.ibb.co/W5qZcdM/1731005883303.jpg",
-            "https://i.ibb.co/SKVN4B0/1731005883684.jpg"
-        ]
-    },
-    "teamvision": {
-        "name": "Team Vision Audio Library",
-        "tagline": "Accessible Audio Book Platform",
-        "image": "assets/img/teamvision.png",
-        "description": "Audio book platform designed specifically for visually challenged users with volunteer upload system and comprehensive user management.",
-        "overview": "Team Vision Audio Library is a specialized platform that makes audio books accessible to visually challenged users. The platform features a volunteer system for content creation and currently serves over 100 visually challenged users with support from 15+ volunteers.",
-        "techStack": [
-            "Flutter",
-            "Firebase",
-            "Java",
-            "Cloud Storage",
-            "Authentication",
-            "Real-time Database"
-        ],
-        "features": [
-            "User-friendly audio book access",
-            "Volunteer upload system",
-            "100+ active users",
-            "15+ volunteer network",
-            "Offline listening support",
-            "Customizable playback controls",
-            "Category-based organization"
-        ],
-        "implementation": "Developed using Flutter for a seamless mobile experience, with Firebase providing backend services including authentication, real-time database, and cloud storage. Java components ensure robust audio processing and playback capabilities.",
-        "demoUrl": "https://play.google.com/store/apps/details?id=com.team_vision.audio_library",
-        "githubUrl": "https://github.com/Pranav-stac/Team-Vision"
-    },
-    "mimicai": {
-        "name": "Mimic AI",
-        "tagline": "Voice Cloning with Emotion Preservation",
-        "image": "assets/img/mimicai.png",
-        "description": "Advanced voice cloning system that preserves emotional characteristics using state-of-the-art deep learning models.",
-        "overview": "Mimic AI is a sophisticated voice cloning platform that uses Tacotron and WaveRNN models to create natural-sounding synthetic voices while preserving emotional characteristics. The system processes input audio to extract both linguistic and emotional features, enabling high-quality voice synthesis with emotional authenticity.",
-        "techStack": [
-            "Django",
-            "TensorFlow",
-            "PyTorch",
-            "Web Audio API",
-            "Tacotron",
-            "WaveRNN",
-            "React.js",
-            "FFmpeg",
-            "CUDA"
-        ],
-        "features": [
-            "High-fidelity voice cloning with emotion preservation",
-            "Real-time voice synthesis using Tacotron",
-            "WaveRNN-based waveform generation",
-            "Multi-speaker voice model support",
-            "Emotion transfer capabilities",
-            "Interactive web interface",
-            "API integration options",
-            "Batch processing support"
-        ],
-        "implementation": "The system utilizes a two-stage architecture with Tacotron for mel-spectrogram prediction and WaveRNN for waveform generation. Django handles the backend processing while React.js provides an interactive frontend. The Web Audio API enables real-time audio processing and playback.",
-        "demoUrl": "https://docs.google.com/document/d/1MuoECw4QJnyTvEwdF8MBFhF10xqNdWaiFM_Mj8iTb_Y/edit?usp=sharing"
-    },
-    "knowmedia": {
-        "name": "Know-Media",
-        "tagline": "AI-Powered Social Media Management Platform",
-        "image": "assets/img/whiz/image.png",
-        "description": "Comprehensive social media management platform with AI-driven content automation, smart scheduling, and advanced analytics for multi-platform social media presence.",
-        "overview": "Know-Media is an innovative AI-powered social media management platform that revolutionizes how businesses and individuals manage their social media presence. The platform combines advanced AI algorithms with intuitive design to automate content creation, optimize posting schedules, and provide deep analytics across multiple social media platforms including Instagram, Twitter, LinkedIn, and WhatsApp.",
-        "techStack": [
-            "Next.js",
-            "Firebase",
-            "Flask",
-            "AI/ML",
-            "React.js",
-            "Tailwind CSS",
-            "REST APIs",
-            "Chart.js",
-            "Docker",
-            "AWS"
-        ],
-        "features": [
-            "AI-Powered Post Creation with smart suggestions",
-            "Automated content planning and scheduling",
-            "Multi-platform support (Instagram, Twitter, LinkedIn, WhatsApp)",
-            "Advanced analytics dashboard with performance tracking",
-            "Content calendar with drag-and-drop interface",
-            "Built-in media designer for content creation",
-            "AI-generated hashtag and caption recommendations",
-            "Team collaboration and workflow management",
-            "Real-time updates and notifications",
-            "Dark and light mode support"
-        ],
-        "implementation": "The platform is built using Next.js for the frontend, providing a responsive and interactive user experience. The backend leverages Flask for AI-driven automation and API integrations, while Firebase handles authentication and real-time data. The system includes advanced AI models for content generation, scheduling optimization, and performance analytics. The UI is designed with Tailwind CSS for a modern, clean interface with both dark and light mode support.",
-        "screenshots": [
-            "assets/img/whiz/image.png",
-            "assets/img/whiz/image2.png",
-            "assets/img/whiz/image3.png"
-        ],
-        "teamMembers": [
-            "Pranav Narkhede",
-            "Aniruddh Sengupta",
-            "Anandi Key",
-            "Dhriti Kothari"
-        ],
-        "achievement": "2nd Runner-up at National Level Hackathon for innovation in AI-driven social media automation",
-        "demoUrl": "https://www.youtube.com/watch?v=AfOfVIobNOs",
-        "githubUrl": "https://github.com/Pranav-stac/KnowMedia"
-    },
-    "visionai": {
-        "name": "Vision AI",
-        "tagline": "All-in-One Solution for Specially Abled People",
-        "image": "assets/img/visionai/lgoo.jpg",
-        "description": "Comprehensive application providing multiple accessibility features for people with various disabilities including visual, hearing, speech impairments, and mental health support.",
-        "overview": "Vision AI is an innovative all-in-one solution designed to address the diverse needs of specially abled individuals. The platform combines multiple accessibility features in a single application, making it easier for users with different disabilities to navigate daily challenges. From scene description for visually impaired users to real-time captioning for those with hearing difficulties, and speech assistance for non-verbal individuals, Vision AI provides a comprehensive suite of tools to enhance accessibility and independence.",
-        "techStack": [
-            "Flutter",
-            "Django",
-            "TensorFlow",
-            "OpenCV",
-            "Natural Language Processing",
-            "Computer Vision",
-            "Speech Recognition",
-            "Text-to-Speech",
-            "Firebase",
-            "Real-time Processing"
-        ],
-        "features": [
-            "Scene Description for visually impaired users with real-time and scan modes",
-            "Hazard detection and obstacle identification for safety",
-            "Interactive Q&A with scenes through voice commands",
-            "Real-time captioning for hearing impaired individuals",
-            "Text-to-speech conversion for non-verbal communication",
-            "Multi-language support for speech synthesis",
-            "Mental health chatbot for emotional support",
-            "Learning resources tailored for students with dyslexia",
-            "Volunteer network for physical assistance requests",
-            "Community feature for connecting with others facing similar challenges"
-        ],
-        "implementation": "The application is built using Flutter for cross-platform mobile support and Django for the backend services. Computer vision models powered by TensorFlow and OpenCV handle scene description and hazard detection. Natural language processing enables real-time captioning and chatbot functionality. The volunteer network feature includes a separate web interface for volunteers to accept and manage assistance requests. The system incorporates voice activity detection (VAD) for improved interaction and supports multiple languages for broader accessibility.",
-        "screenshots": [
-            "assets/img/visionai/lgoo.jpg"
-        ],
-        "videoUrl": "https://youtu.be/dpzp9yesFBo?si=SEvpehR7_OXpKqzP",
-        "demoUrl": "https://vision-ai-demo.vercel.app/",
-        "githubUrl": "https://github.com/Pranav-stac/VisionAI"
-    },
-    "marketmap": {
-        "name": "MarketMap",
-        "tagline": "Restaurant Data Analytics & Location Intelligence Platform",
-        "image": "assets/img/marketmap.png",
-        "description": "Comprehensive restaurant data analytics platform with MLOps pipeline, sales prediction, and location intelligence for optimal restaurant placement.",
-        "overview": "MarketMap is an advanced restaurant data analytics platform that processes over 4 million rows of restaurant data to provide actionable insights. The platform features a robust MLOps pipeline that continuously improves prediction accuracy, sales trend analysis, festival impact analysis, and location intelligence for optimal restaurant placement. With features like customer analytics, personalized notifications, and an AI chatbot for data queries, MarketMap helps restaurant owners make data-driven decisions.",
-        "techStack": [
-            "Python",
-            "MLOps",
-            "ARIMA",
-            "Machine Learning",
-            "Data Visualization",
-            "Django",
-            "React.js",
-            "PostgreSQL",
-            "Docker",
-            "AWS"
-        ],
-        "features": [
-            "Sales trend analysis with interactive visualizations",
-            "Top product analysis showing most ordered items",
-            "Festival impact analysis on sales patterns",
-            "Item-wise sales analysis with multi-item comparison",
-            "MLOps pipeline for continuous model improvement",
-            "ARIMA time series forecasting for future sales prediction",
-            "Location intelligence with heat maps for optimal restaurant placement",
-            "Customer analytics dashboard with user behavior insights",
-            "Personalized notification system for targeted marketing",
-            "AI chatbot for natural language data queries"
-        ],
-        "implementation": "The system processes a large dataset with 70 columns and 4 million rows, implementing automated data cleaning and processing. The MLOps pipeline continuously retrains models based on new data, improving prediction accuracy over time. The ARIMA model provides sales forecasting with confidence levels, while the location intelligence feature analyzes factors like footfall, proximity to popular locations, property values, and competitor presence. The customer analytics system tracks user behavior on a demo website to provide personalized recommendations.",
-        "screenshots": [
-            "assets/img/marketmap.png"
-        ],
-        "videoUrl": "https://youtu.be/-vxMLZO_ZCQ?si=KxkhzSppJLyv_KbL",
-        "githubUrl": "https://github.com/Pranav-stac/MarketMap"
     }
-} 
+}

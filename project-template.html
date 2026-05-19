@@ -9,7 +9,8 @@
     <meta name="description" id="project-description" content="">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="assets/img/picture.jpg">
+    <link rel="apple-touch-icon" href="assets/img/picture.jpg">
     <link rel="stylesheet" href="assets/css/styles.css">
     
     <!-- Box Icons -->
@@ -93,6 +94,18 @@
         
         .project-image:hover {
             transform: scale(1.02);
+        }
+
+        .project-image-container--poster {
+            aspect-ratio: auto;
+            max-height: none;
+        }
+
+        .project-image-container--poster .project-image {
+            object-fit: contain;
+            height: auto;
+            max-height: min(85vh, 1200px);
+            background: #0a0a0a;
         }
         
         .project-content {
@@ -631,7 +644,7 @@
         <div class="error-state" id="errorState">
             <h2>Project Not Found</h2>
             <p>Sorry, we couldn't find the project you're looking for.</p>
-            <a href="index.html#work" class="project-link">
+            <a href="index.html" class="project-link">
                 <i class='bx bx-home'></i> Return to Projects
             </a>
         </div>
@@ -767,7 +780,7 @@
             </div>
         </main>
         
-        <a href="index.html#work" class="back-button" title="Back to Projects">
+        <a href="index.html" class="back-button" title="Back to portfolio">
             <i class='bx bx-arrow-back'></i>
         </a>
 
@@ -854,8 +867,16 @@
             // Update page content
             document.getElementById('projectName').textContent = project.name;
             document.getElementById('projectTagline').textContent = project.tagline;
-            document.getElementById('projectImage').src = project.image;
-            document.getElementById('projectImage').alt = project.name;
+            const projectImage = document.getElementById('projectImage');
+            const projectImageContainer = document.querySelector('.project-image-container');
+            const heroSrc = project.posterImage || project.image;
+            projectImage.src = heroSrc;
+            projectImage.alt = project.name;
+            if (project.posterImage && projectImageContainer) {
+                projectImageContainer.classList.add('project-image-container--poster');
+            } else if (projectImageContainer) {
+                projectImageContainer.classList.remove('project-image-container--poster');
+            }
             document.getElementById('projectOverview').textContent = project.overview;
             document.getElementById('implementationDetails').textContent = project.implementation;
             
