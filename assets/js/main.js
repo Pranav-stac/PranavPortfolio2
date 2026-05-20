@@ -443,7 +443,27 @@ if (typeof ScrollReveal !== 'undefined') {
     sr.reveal('.skills__data', { interval: 150, origin: 'bottom' });
     sr.reveal('.research-card', { interval: 100, origin: 'bottom' });
     sr.reveal('.achieve-card', { interval: 120, origin: 'bottom' });
-    sr.reveal('.exp-more-card', { interval: 80, origin: 'bottom' });
-    sr.reveal('.project-card', { interval: 100, origin: 'bottom' });
+    const expMoreGridEl = document.querySelector('.exp-more-grid');
+    if (expMoreGridEl) {
+        sr.reveal('.exp-more-card', {
+            interval: 80,
+            origin: 'right',
+            distance: '24px',
+            container: expMoreGridEl
+        });
+    } else {
+        sr.reveal('.exp-more-card', { interval: 80, origin: 'bottom' });
+    }
+    const projectsGridEl = document.querySelector('.projects-grid');
+    if (projectsGridEl) {
+        sr.reveal('.project-card', {
+            interval: 80,
+            origin: 'right',
+            distance: '24px',
+            container: projectsGridEl
+        });
+    } else {
+        sr.reveal('.project-card', { interval: 100, origin: 'bottom' });
+    }
 }
 

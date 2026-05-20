@@ -30,35 +30,6 @@
             "Firebase"
         ]
     },
-    "opmcorporation": {
-        "company": "OPM Corporation",
-        "role": "Project Lead & Full-Stack Engineer",
-        "duration": "2023 – 2026",
-        "location": "Mumbai, Maharashtra, India",
-        "logo": "assets/img/Companies/OPM.PNG",
-        "industry": "Enterprise Software",
-        "metrics": ["Multi-client delivery", "HRMS & CRM", "Cloud-native"],
-        "responsibilities": [
-            "Led multiple client and in-house products end to end — requirements, architecture, deployment, and handover",
-            "Delivered enterprise HRMS and CRM platforms used in daily business operations",
-            "Designed microservices and deployed on Azure, AWS, and GCP with CI/CD pipelines",
-            "Managed cross-functional delivery, code reviews, and production releases (Jenkins, Jira)",
-            "Built mobile and web apps with React Native, Flutter, Django, and Node.js"
-        ],
-        "skills": [
-            "Project Leadership",
-            "Microservices",
-            "React Native",
-            "Flutter",
-            "Django",
-            "Node.js",
-            "Azure",
-            "AWS",
-            "GCP",
-            "MySQL",
-            "Jenkins"
-        ]
-    },
     "teamvision": {
         "company": "Team Vision Foundation",
         "role": "Lead Mobile & Web Engineer",
@@ -117,19 +88,43 @@
         "location": "India",
         "logo": "https://www.google.com/s2/favicons?domain=tatastrive.com&sz=128",
         "industry": "EdTech · Workforce Training",
-        "metrics": ["Training centers", "Engagement analytics", "Desktop app"],
+        "metrics": ["4 STRIVE centers live", "Real-time CV stack", "Engagement analytics"],
         "responsibilities": [
-            "Built an AI-based monitoring system for Tata STRIVE training centers tracking learner engagement and attendance",
-            "Developed a desktop application for center staff to capture, review, and report session metrics",
-            "Implemented computer-vision pipelines for presence and participation signals in classroom environments",
-            "Delivered dashboards and reporting used by program managers to improve training outcomes"
+            "Built a real-time classroom monitoring system for Tata STRIVE training centers using YOLO for activity and presence signals and Buffalo / InsightFace pipelines for identity and engagement cues",
+            "Shipped a desktop app for center teams to capture feeds, review flagged sessions, and export metrics for program managers",
+            "Designed end-to-end pipelines from camera ingest to dashboards — low-latency alerts when engagement or attendance patterns drop",
+            "Deployed and supported the solution across 4 Tata STRIVE centers with consistent hardware profiles and remote configuration"
         ],
         "skills": [
             "Python",
+            "YOLO",
+            "InsightFace",
             "Computer Vision",
             "Desktop Applications",
-            "AI Monitoring",
+            "Real-time Monitoring",
             "Data Analytics"
+        ]
+    },
+    "opm": {
+        "company": "OPM Corporation",
+        "role": "Software Engineer",
+        "duration": "2024 – 2025",
+        "location": "India · Remote",
+        "logo": "assets/img/Companies/OPM.PNG",
+        "industry": "Technology · Product",
+        "metrics": ["Full-stack delivery", "Production features"],
+        "responsibilities": [
+            "Built and maintained web and API features for internal and customer-facing products",
+            "Collaborated on data workflows, dashboards, and integration with third-party services",
+            "Improved reliability and performance of core services shipped to production"
+        ],
+        "skills": [
+            "JavaScript",
+            "React",
+            "Node.js",
+            "REST APIs",
+            "SQL",
+            "Git"
         ]
     },
     "drilldown": {
@@ -137,7 +132,7 @@
         "role": "AI/ML Engineer",
         "duration": "2025 – Present",
         "location": "Mumbai, Maharashtra, India",
-        "logo": "https://media.licdn.com/dms/image/v2/D4D0BAQHC2I-dx3AsFQ/company-logo_200_200/company-logo_200_200/0/1697422305722?e=2147483647&v=beta&t=e8dFAPVP7CeQ464b7rzvKK-Nkz3rhGtS2c_xuh-O99g",
+        "logo": "assets/img/Companies/drilldownloog.png",
         "industry": "HoReCa · Analytics",
         "metrics": ["MLOps pipelines", "HoReCa AI", "GCP"],
         "responsibilities": [
@@ -182,16 +177,26 @@
         "duration": "2025 – 2026",
         "location": "Remote",
         "logo": "assets/img/Companies/iLegalLearn.png",
-        "industry": "Legal Tech · EdTech",
-        "metrics": ["1000+ case laws", "RAG chatbots", "Production deployment"],
+        "screenshots": [
+            "assets/img/Companies/Ilegalaiproduct.png"
+        ],
+        "industry": "Legal Tech · EdTech · Agentic AI",
+        "metrics": ["1.5 cr+ case laws ingested", "RAG + MCP tool use", "Production on AWS"],
         "responsibilities": [
-            "Led RAG-based legal learning chatbots over 1,000+ case laws for accurate legal insights",
-            "Built summarization and document classification tools improving research speed by 60%",
-            "Deployed scalable cloud infrastructure on AWS RDS and EasyPanel"
+            "Engineered large-scale legal data pipelines — scraping, normalizing, and indexing 1.5 crore+ case law records for search and retrieval",
+            "Built an agentic RAG assistant that reasons over the corpus, calls tools over MCP, and answers with grounded citations instead of generic LLM output",
+            "Integrated Automation / Integration Agents++ into the stack for reliable orchestration across scrapers, embedding jobs, vector stores, and chat surfaces",
+            "Shipped summarization, classification, and retrieval features that cut manual legal research time materially in production workloads",
+            "Deployed and operated infra on AWS RDS and EasyPanel with monitoring for ingestion freshness and retrieval quality"
         ],
         "skills": [
             "RAG",
+            "Agentic AI",
+            "MCP",
+            "Integration Agents++",
             "LLMs",
+            "Web scraping",
+            "Vector search",
             "AWS RDS",
             "Python",
             "Legal AI"
@@ -203,16 +208,26 @@
         "duration": "2025 – 2026",
         "location": "Remote",
         "logo": "assets/img/Companies/iLegalLearn.png",
-        "industry": "Legal Tech · EdTech",
-        "metrics": ["1000+ case laws", "RAG chatbots", "Production deployment"],
+        "screenshots": [
+            "assets/img/Companies/Ilegalaiproduct.png"
+        ],
+        "industry": "Legal Tech · EdTech · Agentic AI",
+        "metrics": ["1.5 cr+ case laws ingested", "RAG + MCP tool use", "Production on AWS"],
         "responsibilities": [
-            "Led RAG-based legal learning chatbots over 1,000+ case laws for accurate legal insights",
-            "Built summarization and document classification tools improving research speed by 60%",
-            "Deployed scalable cloud infrastructure on AWS RDS and EasyPanel"
+            "Engineered large-scale legal data pipelines — scraping, normalizing, and indexing 1.5 crore+ case law records for search and retrieval",
+            "Built an agentic RAG assistant that reasons over the corpus, calls tools over MCP, and answers with grounded citations instead of generic LLM output",
+            "Integrated Automation / Integration Agents++ into the stack for reliable orchestration across scrapers, embedding jobs, vector stores, and chat surfaces",
+            "Shipped summarization, classification, and retrieval features that cut manual legal research time materially in production workloads",
+            "Deployed and operated infra on AWS RDS and EasyPanel with monitoring for ingestion freshness and retrieval quality"
         ],
         "skills": [
             "RAG",
+            "Agentic AI",
+            "MCP",
+            "Integration Agents++",
             "LLMs",
+            "Web scraping",
+            "Vector search",
             "AWS RDS",
             "Python",
             "Legal AI"

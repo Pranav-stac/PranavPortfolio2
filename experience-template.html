@@ -9,7 +9,8 @@
     <meta name="description" id="experience-description" content="">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="assets/img/picture.jpg">
+    <link rel="apple-touch-icon" href="assets/img/picture.jpg">
     <link rel="stylesheet" href="assets/css/styles.css">
     
     <!-- Box Icons -->
@@ -272,7 +273,12 @@
                 const response = await fetch('assets/js/experience.json');
                 const data = await response.json();
                 
-                const experience = data[experienceId];
+                const idAliases = {
+                    opmcorporation: 'opm'
+                };
+                const resolvedId = idAliases[experienceId] || experienceId;
+
+                const experience = data[resolvedId];
                 if (!experience) {
                     throw new Error('Experience not found');
                 }

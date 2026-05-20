@@ -113,33 +113,75 @@
         "demoUrl": "https://play.google.com/store/apps/details?id=com.team_vision.audio_library",
         "githubUrl": "https://github.com/Pranav-stac/Team-Vision"
     },
+    "ilegallearn": {
+        "name": "iLegalLearn",
+        "tagline": "Agentic RAG over 1.5 crore+ case laws",
+        "image": "assets/img/Companies/iLegalLearn.png",
+        "posterImage": "assets/img/Companies/Ilegalaiproduct.png",
+        "description": "Legal intelligence stack — scraping 1.5 crore+ case laws, agentic RAG bot with MCP tools and Integration Agents++, deployed on AWS.",
+        "overview": "Built production pipelines to scrape, normalize, and index large-scale Indian case law for retrieval. The product centers on an agentic assistant that reasons over the corpus, invokes tools over MCP for search and grounding, and uses Integration Agents++ for orchestration across scrapers, embedding jobs, vector stores, and chat. Summarization and document classification ship in the same stack for legal learning workflows.",
+        "techStack": [
+            "RAG",
+            "Agentic AI",
+            "MCP",
+            "Integration Agents++",
+            "LLMs",
+            "Python",
+            "Vector search",
+            "Web scraping",
+            "AWS RDS",
+            "EasyPanel"
+        ],
+        "features": [
+            "1.5 crore+ case law records scraped, cleaned, and indexed for retrieval",
+            "Agentic RAG assistant with tool use over MCP for grounded answers",
+            "Integration Agents++ for reliable multi-step orchestration across services",
+            "Summarization and legal document classification in production",
+            "Deployed infrastructure on AWS RDS and EasyPanel with ingestion monitoring"
+        ],
+        "implementation": "Data lake of parsed judgments, embedding and chunking pipelines, vector store for semantic search, and LLM routing with explicit tool calls. MCP exposes search and corpus tools to the agent; Integration Agents++ handles scheduled jobs and cross-service workflows.",
+        "screenshots": [
+            "assets/img/Companies/Ilegalaiproduct.png"
+        ]
+    },
     "paletos": {
-        "name": "Paletos Restaurant Pay",
-        "tagline": "MLOps pipeline for restaurant sales intelligence",
+        "name": "Paletos & DrillDown Analytics",
+        "tagline": "HoReCa MLOps — owner dashboards to enterprise-scale POS intelligence",
         "image": "assets/img/paletos.png",
-        "description": "MLOps pipeline processing 2M+ sales rows with forecasting, anomaly detection, and owner dashboards.",
-        "overview": "Paletos Restaurant Pay streamlines data from independently operated restaurants: automated cleaning, sales prediction with ARIMA and Random Forest, inventory insights, and interactive analytics for owners.",
+        "posterImage": "assets/img/Companies/drilldownproduct.png",
+        "description": "Restaurant analytics spanning Paletos Restaurant Pay (2M+ rows, ARIMA/RF forecasting, owner dashboards) and DrillDown-scale pipelines (20M+ daily transactions cleaned, anomalies, KPIs, promotion signals on GCP/BigQuery).",
+        "overview": "Two sides of one HoReCa data story: Paletos ships Django/React owner tooling with forecasting, inventory signals, and retraining pipelines on AWS for independent outlets. DrillDown extends the stack to massive POS ingestion — standardized schemas, anomaly detection, sales prediction, and role-based KPI dashboards plus ML-backed performance cues used in promotion workflows, running as containerized jobs on GCP and BigQuery.",
         "techStack": [
             "Python",
             "MLOps",
             "ARIMA",
             "Random Forest",
+            "BigQuery / SQL",
+            "GCP",
+            "Docker",
             "Django",
             "React.js",
             "PostgreSQL",
-            "Docker",
-            "AWS"
+            "AWS",
+            "Anomaly detection",
+            "Forecasting",
+            "Dashboards"
         ],
         "features": [
-            "Real-time sales prediction (ARIMA)",
-            "2M+ rows of sales data processed",
-            "Automated model retraining pipeline",
-            "Interactive sales analytics dashboard",
-            "Inventory optimization recommendations",
-            "Custom reporting for restaurant owners"
+            "Paletos — 2M+ sales rows, ARIMA + Random Forest forecasting, automated retraining, owner dashboards",
+            "DrillDown — 20M+ daily transactions cleaned and standardized for analytics-ready pipelines",
+            "Anomaly detection for spikes, drops, and data-quality regressions across high-volume feeds",
+            "Sales prediction and demand signals for ops and outlet planning",
+            "KPI dashboards for managers, ops, and finance across outlets and regions",
+            "Inventory and reporting tailored for independently operated restaurants (Paletos)",
+            "Containerized ML jobs with monitoring on AWS and GCP / BigQuery"
         ],
-        "implementation": "Flask/Django services for data and APIs, React dashboard for owners, containerized ML jobs on AWS with automated retraining as new sales data arrives.",
+        "implementation": "Shared patterns across both products: ingestion and cleanup rules on messy restaurant data, scheduled forecasting and anomaly models, and dashboards for non-technical users. Paletos centers on Flask/Django APIs and a React dashboard on AWS with retraining loops; DrillDown adds BigQuery-centric pipelines and GCP-hosted services for scale, alerts, and safer releases.",
         "demoUrl": "https://paletos-bay.netlify.app/",
-        "videoUrl": "https://www.youtube.com/watch?v=MZezj2Pkgl4"
+        "videoUrl": "https://www.youtube.com/watch?v=MZezj2Pkgl4",
+        "screenshots": [
+            "assets/img/Companies/drilldownproduct.png",
+            "assets/img/paletos.png"
+        ]
     }
 }

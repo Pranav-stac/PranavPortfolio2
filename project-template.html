@@ -841,7 +841,11 @@
                 const response = await fetch('assets/js/projects.json');
                 const data = await response.json();
                 
-                const project = data[projectId];
+                const idAliases = {
+                    drilldown: 'paletos'
+                };
+                const resolvedId = idAliases[projectId] || projectId;
+                const project = data[resolvedId];
                 if (!project) {
                     throw new Error('Project not found');
                 }
