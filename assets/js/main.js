@@ -120,6 +120,14 @@ if (document.getElementById('home')) {
 /*==================== REMOVE MENU MOBILE ====================*/
 const navLink = document.querySelectorAll('.nav__link')
 
+function setNavToggleIcon(isOpen) {
+    const navToggle = document.getElementById('nav-toggle');
+    if (!navToggle) return;
+    const icon = navToggle.querySelector('i');
+    if (!icon) return;
+    icon.className = isOpen ? 'bx bx-x' : 'bx bx-menu';
+}
+
 function closeMobileNav() {
     const navMenu = document.getElementById('nav-menu');
     const navToggle = document.getElementById('nav-toggle');
@@ -128,6 +136,7 @@ function closeMobileNav() {
         navToggle.setAttribute('aria-expanded', 'false');
         navToggle.setAttribute('aria-label', 'Open menu');
     }
+    setNavToggleIcon(false);
     document.body.classList.remove('nav-open');
     updateHeaderOnScroll();
 }
@@ -327,8 +336,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const buildSection = document.getElementById('build');
     if (buildSection) {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const buildGrid = buildSection.querySelector('.build__grid');
+        const buildPillars = buildGrid ? buildGrid.querySelectorAll('.skills__pillar') : [];
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isMobileBuild = window.matchMedia('(max-width: 767px)').matches;
+
+        function markBuildPillarsInView() {
+            buildPillars.forEach(function (pillar) {
+                pillar.classList.add('skills__pillar--inview');
+            });
+        }
+
+        if (prefersReducedMotion) {
             buildSection.classList.add('build--visible');
+            markBuildPillarsInView();
         } else {
             const buildObserver = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
@@ -339,6 +360,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
             }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
             buildObserver.observe(buildSection);
+
+            if (isMobileBuild && buildGrid && buildPillars.length) {
+                const pillarObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('skills__pillar--inview');
+                        }
+                    });
+                }, { root: buildGrid, threshold: 0.4 });
+                buildPillars.forEach(function (pillar) {
+                    pillarObserver.observe(pillar);
+                });
+            }
         }
     }
 
@@ -405,6 +439,7 @@ if (navToggleBtn && navMenuEl) {
         const isOpen = navMenuEl.classList.toggle('show');
         navToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         navToggleBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        setNavToggleIcon(isOpen);
         document.body.classList.toggle('nav-open', isOpen);
         updateHeaderOnScroll();
     });

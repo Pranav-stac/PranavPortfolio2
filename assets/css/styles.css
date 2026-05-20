@@ -2089,6 +2089,8 @@ h1, h2, h3, p, li, .nav__link {
 .hero__aside {
     display: flex;
     justify-content: center;
+    align-items: center;
+    margin-inline: auto;
     width: min(260px, 55vw);
     height: min(260px, 55vw);
     flex-shrink: 0;
@@ -2115,7 +2117,8 @@ h1, h2, h3, p, li, .nav__link {
     .hero__aside {
         width: 320px;
         height: 320px;
-        justify-content: flex-end;
+        margin-inline: 0;
+        justify-content: center;
         margin-top: -1rem;
     }
 }
@@ -2344,6 +2347,78 @@ h1, h2, h3, p, li, .nav__link {
         opacity: 1;
         transform: none;
         transition: none;
+    }
+}
+
+/* What I Build — horizontal scroll on mobile */
+@media screen and (max-width: 767px) {
+    .section.build,
+    .section.build.bd-grid {
+        overflow: visible;
+        min-width: 0;
+    }
+
+    .build__grid.skills__grid-pro {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 1rem;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: max(1.25rem, env(safe-area-inset-left, 0px));
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+        overscroll-behavior-x: contain;
+        padding-bottom: 0.85rem;
+        margin-left: calc(-1 * max(1.25rem, env(safe-area-inset-left, 0px)));
+        margin-right: calc(-1 * max(1.25rem, env(safe-area-inset-right, 0px)));
+        padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0, 255, 255, 0.4) rgba(255, 255, 255, 0.06);
+    }
+
+    .build__grid.skills__grid-pro::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .build__grid.skills__grid-pro::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 3px;
+    }
+
+    .build__grid.skills__grid-pro::-webkit-scrollbar-thumb {
+        background: rgba(0, 255, 255, 0.4);
+        border-radius: 3px;
+    }
+
+    .build__grid .skills__pillar {
+        flex: 0 0 min(85vw, 300px);
+        min-width: min(85vw, 300px);
+        max-width: min(85vw, 300px);
+        scroll-snap-align: start;
+    }
+
+    #build.build .skills__pillar {
+        transform: translateX(2rem);
+    }
+
+    #build.build.build--visible .skills__pillar {
+        opacity: 0;
+        transform: translateX(2rem);
+    }
+
+    #build.build .skills__pillar.skills__pillar--inview {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    #build.build.build--visible .skills__pillar:nth-child(n) {
+        transition-delay: 0s;
     }
 }
 
@@ -2931,11 +3006,12 @@ h1, h2, h3, p, li, .nav__link {
 @media screen and (max-width: 767px) {
     .nav__toggle {
         display: flex;
-        position: static;
+        position: relative;
         top: auto;
         right: auto;
-        z-index: 1002;
+        z-index: 1004;
         border-radius: 8px;
+        pointer-events: auto;
     }
 
     .nav__menu {
@@ -2951,12 +3027,29 @@ h1, h2, h3, p, li, .nav__link {
         -webkit-backdrop-filter: blur(16px);
         border-left: 1px solid rgba(0, 255, 255, 0.2);
         transition: right 0.35s ease;
-        z-index: 1001;
+        z-index: 1003;
         overflow-y: auto;
+        pointer-events: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .nav__menu.show {
         right: 0;
+    }
+
+    .nav__menu .nav__link {
+        color: rgba(255, 255, 255, 0.92) !important;
+        position: relative;
+        z-index: 1;
+    }
+
+    .nav__menu .nav__link:hover,
+    .nav__menu .nav__link:focus-visible {
+        color: var(--third-color) !important;
+    }
+
+    .nav__menu .nav__link.active-link {
+        color: var(--first-color) !important;
     }
 
     .nav__list {
@@ -3028,18 +3121,24 @@ h1, h2, h3, p, li, .nav__link {
         display: none;
         position: fixed;
         inset: 0;
-        z-index: 1000;
+        z-index: 1001;
         background: rgba(0, 0, 0, 0.65);
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
+        pointer-events: none;
     }
 
     body.nav-open .nav-backdrop {
         display: block;
+        pointer-events: auto;
     }
 
     body.nav-open {
         overflow: hidden;
+    }
+
+    body.nav-open .l-header {
+        z-index: 1002;
     }
 
     .nav__menu {
@@ -3062,7 +3161,7 @@ h1, h2, h3, p, li, .nav__link {
     .hero__inner {
         display: flex;
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
         justify-content: flex-start;
         flex: 0 1 auto;
         gap: 1rem;
@@ -3077,10 +3176,13 @@ h1, h2, h3, p, li, .nav__link {
         z-index: 2;
         display: flex;
         justify-content: center;
+        align-items: center;
+        align-self: center;
         padding: 0;
-        margin: 0 0 0.15rem;
+        margin: 0 auto 0.15rem;
         width: min(11.5rem, 58vw);
         height: min(11.5rem, 58vw);
+        flex-shrink: 0;
         border-width: 3px;
         box-shadow:
             0 0 0 4px rgba(0, 255, 255, 0.08),
@@ -3089,6 +3191,7 @@ h1, h2, h3, p, li, .nav__link {
 
     .hero__photo {
         transform: scale(1.12);
+        object-position: center center;
     }
 
     .hero__main {
@@ -3203,6 +3306,10 @@ h1, h2, h3, p, li, .nav__link {
     }
 
     .exp-more-grid {
+        touch-action: pan-x;
+    }
+
+    .build__grid.skills__grid-pro {
         touch-action: pan-x;
     }
 
