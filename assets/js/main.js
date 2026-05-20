@@ -329,6 +329,91 @@ function initializeParticles() {
     }
 }
 
+/*==================== WHAT I BUILD — scroll-driven horizontal (mobile) ====================*/
+function initBuildScrollDrive() {
+    const section = document.getElementById('build');
+    const grid = section && section.querySelector('.build__grid');
+    if (!section || !grid) return;
+
+    const mobileMq = window.matchMedia('(max-width: 767px)');
+    const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let userInteracting = false;
+    let resumeTimer = null;
+    let rafId = null;
+
+    function isActive() {
+        return mobileMq.matches && !reducedMotionMq.matches;
+    }
+
+    function maxScrollLeft() {
+        return Math.max(0, grid.scrollWidth - grid.clientWidth);
+    }
+
+    function scrollProgress() {
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const start = vh * 0.92;
+        const end = -rect.height * 0.35;
+        const range = start - end;
+        if (range <= 0) return 0;
+        return Math.min(1, Math.max(0, (start - rect.top) / range));
+    }
+
+    function applyScrollDrive() {
+        if (!isActive()) {
+            section.classList.remove('build--scroll-drive');
+            grid.classList.remove('build__grid--scroll-drive');
+            return;
+        }
+
+        section.classList.add('build--scroll-drive');
+        grid.classList.add('build__grid--scroll-drive');
+
+        const max = maxScrollLeft();
+        if (!max || userInteracting) return;
+        grid.scrollLeft = scrollProgress() * max;
+    }
+
+    function scheduleApply() {
+        if (rafId) return;
+        rafId = requestAnimationFrame(function () {
+            rafId = null;
+            applyScrollDrive();
+        });
+    }
+
+    function pauseAutoScroll() {
+        userInteracting = true;
+        if (resumeTimer) clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(function () {
+            userInteracting = false;
+            scheduleApply();
+        }, 450);
+    }
+
+    window.addEventListener('scroll', scheduleApply, { passive: true });
+    window.addEventListener('resize', scheduleApply, { passive: true });
+
+    grid.addEventListener('touchstart', pauseAutoScroll, { passive: true });
+    grid.addEventListener('touchmove', pauseAutoScroll, { passive: true });
+    grid.addEventListener('touchend', pauseAutoScroll, { passive: true });
+    grid.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse') pauseAutoScroll();
+    });
+
+    mobileMq.addEventListener('change', function () {
+        if (!isActive()) {
+            grid.scrollLeft = 0;
+        }
+        scheduleApply();
+    });
+
+    reducedMotionMq.addEventListener('change', scheduleApply);
+
+    scheduleApply();
+}
+
 /*==================== INITIALIZE ON LOAD ====================*/
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize particles first
@@ -350,6 +435,8 @@ document.addEventListener('DOMContentLoaded', function() {
             buildObserver.observe(buildSection);
         }
     }
+
+    initBuildScrollDrive();
 
     document.querySelectorAll('.research-card__toggle').forEach(function(btn) {
         btn.addEventListener('click', function() {

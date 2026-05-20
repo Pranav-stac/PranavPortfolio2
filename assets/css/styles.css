@@ -2419,6 +2419,18 @@ h1, h2, h3, p, li, .nav__link {
     #build.build.build--visible .skills__pillar:nth-child(4) { transition-delay: 0.32s; }
 }
 
+@media screen and (max-width: 767px) {
+    /* Extra vertical runway so page scroll can drive the horizontal row */
+    #build.build.build--scroll-drive {
+        padding-bottom: min(55vh, 28rem);
+    }
+
+    .build__grid.build__grid--scroll-drive {
+        scroll-snap-type: none;
+        scroll-behavior: auto;
+    }
+}
+
 /* ===== PROJECTS — horizontal scroll row ===== */
 .projects-grid {
     display: flex;
