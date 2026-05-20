@@ -86,10 +86,11 @@
         "role": "AI Systems Engineer",
         "duration": "2024 – 2026",
         "location": "India",
-        "logo": "https://www.google.com/s2/favicons?domain=tatastrive.com&sz=128",
+        "logo": "assets/img/Companies/TataStrive.png",
         "industry": "EdTech · Workforce Training",
         "metrics": ["4 STRIVE centers live", "Real-time CV stack", "Engagement analytics"],
         "responsibilities": [
+   
             "Built a real-time classroom monitoring system for Tata STRIVE training centers using YOLO for activity and presence signals and Buffalo / InsightFace pipelines for identity and engagement cues",
             "Shipped a desktop app for center teams to capture feeds, review flagged sessions, and export metrics for program managers",
             "Designed end-to-end pipelines from camera ingest to dashboards — low-latency alerts when engagement or attendance patterns drop",
@@ -238,7 +239,7 @@
         "role": "IoT & Space Systems Engineer",
         "duration": "2022 – 2024",
         "location": "Mumbai, Maharashtra, India",
-        "logo": "https://media.licdn.com/dms/image/v2/D4D0BAQGDBHeQWfIJsA/company-logo_100_100/company-logo_100_100/0/1701625419340?e=1746057600&v=beta&t=WDbyWVWIlWMfDL3E_QZ9MUYZCNERXJ9If8he_vlbWNI",
+        "logo": "assets/img/Companies/NewLeapLabs.png",
         "industry": "Space · IoT",
         "metrics": ["ISRO PSLV C-58", "BeliefSat-0", "Ground station"],
         "responsibilities": [
