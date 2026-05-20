@@ -2417,6 +2417,12 @@ h1, h2, h3, p, li, .nav__link {
     object-position: top center;
 }
 
+.exp-bento__logo--brand {
+    background: transparent;
+    padding: 0;
+    object-fit: cover;
+}
+
 /* ===== STACK ===== */
 .stack__grid {
     display: flex;
