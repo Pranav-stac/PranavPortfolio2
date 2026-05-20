@@ -336,20 +336,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const buildSection = document.getElementById('build');
     if (buildSection) {
-        const buildGrid = buildSection.querySelector('.build__grid');
-        const buildPillars = buildGrid ? buildGrid.querySelectorAll('.skills__pillar') : [];
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const isMobileBuild = window.matchMedia('(max-width: 767px)').matches;
-
-        function markBuildPillarsInView() {
-            buildPillars.forEach(function (pillar) {
-                pillar.classList.add('skills__pillar--inview');
-            });
-        }
-
-        if (prefersReducedMotion) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             buildSection.classList.add('build--visible');
-            markBuildPillarsInView();
         } else {
             const buildObserver = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
@@ -358,21 +346,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         buildObserver.unobserve(buildSection);
                     }
                 });
-            }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+            }, { threshold: 0.08, rootMargin: '0px 0px 0px 0px' });
             buildObserver.observe(buildSection);
-
-            if (isMobileBuild && buildGrid && buildPillars.length) {
-                const pillarObserver = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('skills__pillar--inview');
-                        }
-                    });
-                }, { root: buildGrid, threshold: 0.4 });
-                buildPillars.forEach(function (pillar) {
-                    pillarObserver.observe(pillar);
-                });
-            }
         }
     }
 
