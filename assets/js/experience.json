@@ -134,20 +134,27 @@
         "duration": "2025 – Present",
         "location": "Mumbai, Maharashtra, India",
         "logo": "assets/img/Companies/drilldownloog.png",
-        "industry": "HoReCa · Analytics",
-        "metrics": ["MLOps pipelines", "HoReCa AI", "GCP"],
+        "industry": "HoReCa · Analytics · MLOps",
+        "metrics": ["20M+ rows", "MLOps pipelines", "Anomaly detection", "Voice AI"],
         "responsibilities": [
-            "Developed AI tools for the hotel, restaurant, and café industry",
-            "Built MLOps pipelines for sales and inventory prediction at scale",
-            "Created internal tools and employee data management systems",
-            "Deployed solutions on Google Cloud with Docker and BigQuery"
+            "Owned data cleaning and preprocessing on 20+ million rows of restaurant POS and ops data for analytics-ready pipelines",
+            "Built end-to-end MLOps pipelines — ingestion, feature prep, model training, and scheduled inference on GCP / BigQuery with Docker",
+            "Applied machine learning algorithms for sales prediction, demand forecasting, and anomaly detection across high-volume transaction feeds",
+            "Built internal tools and an employee database management system for café and restaurant operations teams",
+            "Developed a real-time multilingual voice assistant for café customers — spoken ordering and support in production venues",
+            "Deployed forecasting, inventory, and KPI dashboards used by managers and central ops"
         ],
         "skills": [
             "MLOps",
-            "Neural Networks",
+            "Machine Learning",
+            "Data cleaning & preprocessing",
+            "Anomaly detection",
+            "Forecasting",
             "BigQuery",
             "Google Cloud",
-            "Docker"
+            "Docker",
+            "Python",
+            "Voice AI / NLP"
         ]
     },
     "whizmedia": {
